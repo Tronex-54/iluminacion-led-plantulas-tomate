@@ -1,0 +1,8 @@
+"Referencia","Valor","Huella","Descripcion","Cantidad"
+"C1","1000 µF/16 V","Tesis:CP_Radial_D10_P5_Fresado","Electrolitico junto al conector de LED","1"
+"D1","1N5819","Tesis:D_DO41_P10.16_Fresado","Schottky 1 A, 40 V. Anodo a 5 V entrada, catodo a VIN","1"
+"J1","JST-XH 2p","Tesis:JST_XH_2p_Fresado","Entrada 5 V del cargador (1 = +, 2 = -)","1"
+"J2","JST-XH 3p (LED)","Tesis:JST_XH_3p_Fresado","Cadena WS2812B (1 = 5V, 2 = GND, 3 = DATA)","1"
+"J3","JST-XH 4p (sensor)","Tesis:JST_XH_4p_Fresado","Sensor AS7343 (1 = 3V3, 2 = GND, 3 = SDA, 4 = SCL)","1"
+"R1","330 Ω","Tesis:R_Axial_P10.16_Fresado","Resistencia serie de datos 1/4 W","1"
+"U1","ESP32 DevKit (30 pines)","Tesis:ESP32_DevKit_30_Zocalo","ESP32 DevKit 30 pines sobre 2 regletas hembra 1x15 de 2,54 mm","1"
