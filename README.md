@@ -8,7 +8,7 @@ El prototipo mide la luz con un sensor espectral AS7343, la regula con un lazo p
 
 ```
 firmware/
-  src/main.cpp                  Firmware de operación: lazo de control, servidor web y registro
+  src/main.cpp                  Firmware de operación, versión posterior al registro del ensayo: añade el número de sesión y una fila de arranque con la causa del reinicio
   src/pagina.h                  Página web de la interfaz, incluida en el firmware
   include/secrets.h.example     Plantilla de las claves de red y de acceso (el archivo real no se publica)
   platformio.ini                Placa, bibliotecas y opciones de compilación
