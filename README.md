@@ -4,25 +4,39 @@ Material complementario del trabajo de grado *Diseño e implementación de un pr
 
 El prototipo mide la luz con un sensor espectral AS7343, la regula con un lazo por banda de tolerancia en un ESP32 y sirve una página web propia para fijar el setpoint y descargar el registro.
 
-## Contenido
+## Estructura
 
-| Carpeta | Qué contiene | Sección del documento |
-|---|---|---|
-| `firmware/` | Firmware de operación (C++, PlatformIO): lazo de control, servidor web, página de la interfaz y registro | Fases 2 y 3 |
-| `calibracion/` | Programa de calibración del sensor, análisis en Python, tablas CIE y resultados finales de la calibración (`resultados_finales/`: constantes, ajuste, validación, incertidumbre y métricas del lazo) | Fase 2 |
-| `placa/` | Proyecto de KiCad de la placa de control, esquema en PDF, imagen del trazado y los tres archivos de fabricación (cobre, contorno y taladros) | Fase 1 |
-| `cad/` | Archivos STL de las piezas impresas | Fase 1 |
-| `datos/` | CSV de la calibración, de la prueba del lazo, de la luz durante el ensayo y del crecimiento de cada plántula | Resultados |
-| `video/` | Video de una prueba de funcionamiento del sistema, con el panel encendido y la lectura del sensor en el celular | Evidencia de funcionamiento |
+```
+firmware/
+  src/main.cpp                  Firmware de operación: lazo de control, servidor web y registro
+  src/pagina.h                  Página web de la interfaz, incluida en el firmware
+  include/secrets.h.example     Plantilla de las claves de red y de acceso (el archivo real no se publica)
+  platformio.ini                Placa, bibliotecas y opciones de compilación
 
-## Compilar el firmware
+calibracion/
+  programa/                     Programa que se cargó al ESP32 para calibrar el sensor frente al luxómetro
+  analisis_calibracion.py       Cálculo de los ajustes, la validación y la incertidumbre
+  k_factores.csv                Factores de conversión de iluminancia a PPFD por color
+  cie/                          Tablas de la CIE usadas en esos factores
+  resultados_finales/
+    modelo_ppfd/                Constantes, ajuste, validación e incertidumbre del modelo del PPFD
+    prueba_lazo/                Métricas de la prueba del lazo
 
-1. Instalar PlatformIO.
-2. Copiar `firmware/include/secrets.h.example` como `firmware/include/secrets.h` y cambiar las claves. Ese archivo está en `.gitignore`.
-3. Compilar y cargar con `pio run -t upload` desde `firmware/`, con una placa ESP32 DevKit de 30 pines.
+placa/
+  placa_led.kicad_pro/.sch/.pcb Proyecto de KiCad de la placa de control
+  Tesis.kicad_sym               Símbolos propios del proyecto
+  esquema.pdf                   Esquema eléctrico
+  lista_materiales.csv          Componentes de la placa
+  fabricacion/                  Cobre, contorno y taladros para fresar la placa, y una imagen del trazado
 
-El manual de operación está en el Anexo A del documento.
+cad/stl/                        Una pieza impresa por archivo STL
 
-## Licencia
+datos/
+  registro_luz.csv              Luz medida en M3 durante el ensayo, una fila por minuto
+  ensayo_crecimiento.csv        Altura, diámetro y hojas de cada plántula por día
+  fig_lazo.csv                  Respuesta del lazo en la prueba de cambios de setpoint y perturbación
+  fig_calibracion_modelo_ppfd.csv   Puntos de ajuste y de validación del modelo del PPFD
+  fig_calibracion_curvas_lux.csv    Curvas de iluminancia contra cuentas del sensor
 
-Sin licencia definida. Mientras no se agregue una, todos los derechos quedan reservados.
+video/PruebaLazo.mp4            Prueba de funcionamiento del sistema con el panel encendido
+```
