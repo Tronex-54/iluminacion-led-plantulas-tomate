@@ -13,7 +13,6 @@ El prototipo mide la luz con un sensor espectral AS7343, la regula con un lazo p
 | `placa/` | Proyecto de KiCad de la placa de control, esquema en PDF y archivos de fabricación | Fase 1 |
 | `cad/` | Archivos STL de las piezas impresas y figuras del modelo paramétrico | Fase 1 |
 | `datos/` | CSV de la calibración, de la prueba del lazo, de la luz durante el ensayo y del crecimiento de cada plántula | Resultados |
-| `video/` | Grabación de la prueba del lazo con el panel en funcionamiento | Respuesta del lazo cerrado |
 
 ## Compilar el firmware
 

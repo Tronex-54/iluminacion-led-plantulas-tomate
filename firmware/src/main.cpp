@@ -46,7 +46,7 @@ const float VERDE_TOL = 0.10f;                            // 10 % mas de verde q
 const float MIN_PAR_VERDE = 100;                          // bajo esta senal no se juzga el verde
 const float G_REF = 0.1280f;                              // proporcion de verde de la mezcla (calibracion, fase G)
 
-// ---------- Conversion a PPFD (calibracion 2026-10-22, entregas/calibracion/datos/corrida4_2026-10-22_s3_faseH/const.csv) ----------
+// ---------- Conversion a PPFD (calibracion/resultados_finales/modelo_ppfd/const.csv) ----------
 // PPFD = A2 S^2 + A1 S + A0, con S la suma de los 10 canales PAR en cuentas a 512X
 const double PPFD_A2 = -6.07002e-07, PPFD_A1 = 0.0331758, PPFD_A0 = 0.129968;
 

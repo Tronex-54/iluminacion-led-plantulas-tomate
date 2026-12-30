@@ -1,9 +1,0 @@
-tramo,setpoint,setpoint_anterior,duracion_s,establecimiento_s,error_estacionario_pct,sobreimpulso_pct,desviacion_max_pct
-INICIO_60,60,,60,8.0,-5.96,,64.05
-R1_100,100,60,90,6.0,4.36,0.0,36.26
-R1_60,60,100,60,7.1,1.40,2.7,59.43
-R2_100,100,60,90,7.0,4.05,0.0,40.75
-R2_60,60,100,60,7.0,1.12,2.4,59.95
-R3_100,100,60,90,7.0,3.85,0.0,40.64
-PERTURBACION,100,100,30,2.0,5.43,,16.14
-RECUPERACION,100,100,60,0.0,-8.77,,9.36
