@@ -1,0 +1,11 @@
+criterio,valor,comparacion,umbral,resultado
+R2_rojo,0.9996,>=,0.99,cumple
+residuo_max_rojo_pct,6.409,<,3,NO cumple
+R2_azul,0.999,>=,0.99,cumple
+residuo_max_azul_pct,7.785,<,3,NO cumple
+validacion_err_max_pct,3.198,<,5,cumple
+repetibilidad_cv_max_pct,0,<,2,cumple
+suma_colores_max_pct,10.49,<,3,NO cumple
+calentamiento,1,=,1,cumple
+puntos_aceptados_corruptos,0,=,0,cumple
+control_geometria_pct,0.3679,<,2,cumple

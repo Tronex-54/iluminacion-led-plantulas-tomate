@@ -9,7 +9,7 @@ El prototipo mide la luz con un sensor espectral AS7343, la regula con un lazo p
 | Carpeta | Qué contiene | Sección del documento |
 |---|---|---|
 | `firmware/` | Firmware de operación (C++, PlatformIO): lazo de control, servidor web, página de la interfaz y registro | Fases 2 y 3 |
-| `calibracion/` | Programa de calibración del sensor, análisis en Python y tablas CIE usadas para los factores de conversión | Fase 2 |
+| `calibracion/` | Programa de calibración del sensor, análisis en Python, tablas CIE y registros crudos de las corridas (`datos_crudos/`) | Fase 2 |
 | `placa/` | Proyecto de KiCad de la placa de control, esquema en PDF y archivos de fabricación | Fase 1 |
 | `cad/` | Archivos STL de las piezas impresas y figuras del modelo paramétrico | Fase 1 |
 | `datos/` | CSV de la calibración, de la prueba del lazo, de la luz durante el ensayo y del crecimiento de cada plántula | Resultados |

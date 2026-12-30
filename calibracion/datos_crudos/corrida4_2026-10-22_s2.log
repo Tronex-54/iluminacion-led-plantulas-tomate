@@ -1,0 +1,1586 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[  1043][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: base NOT_FOUND
+[  1054][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: gref NOT_FOUND
+[  1062][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: eres NOT_FOUND
+[  1070][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: dres NOT_FOUND
+[  1078][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: geoF NOT_FOUND
+[  1086][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: geoG NOT_FOUND
+[  1094][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: ptsF NOT_FOUND
+[  1102][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: ptsG NOT_FOUND
+[  1111][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: ctrl NOT_FOUND
+[  1119][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cal NOT_FOUND
+# AS7343 DETECTADO
+# CALIBRACION AS7343 v3
+# NUM_LED=28 TOPE_MA=1500 MEZCLA_R=255 MEZCLA_B=145 BRILLO_TRABAJO=200 ATIME=29 ASTEP=599 GANANCIA=512X
+# K_ROJO=37.73 (28.26 a 47.88) K_AZUL=17.80 (13.28 a 22.17)
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (sin hacer)
+D  Calentamiento (pendiente en esta sesion)
+E  Luxometro con la mezcla (sin hacer)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE C. LINEA BASE (unos 2 minutos)
+1. Cuarto oscuro y LED apagados.
+2. Tapa la ventanita del sensor con algo opaco, bien pegado.
+3. No lo muevas mientras mide.
+--> Cuando este listo, pulsa Enter.
+COLS_BASE,ganancia,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+BASE,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,16.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,32.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,64.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,128.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,256.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,1024.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+BASE,2048.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0
+Linea base guardada. Destapa el sensor.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (pendiente en esta sesion)
+E  Luxometro con la mezcla (sin hacer)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE D. CALENTAMIENTO (10 a 30 minutos, automatica)
+1. Sensor destapado en su posicion. No toques el panel.
+2. La mezcla queda a brillo de trabajo. El programa avisa cuando la luz este estable.
+3. Enter detiene la fase.
+--> Cuando este listo, pulsa Enter.
+COLS_CAL,t_s,S,rango_3min_pct
+CAL,0,6522.5,nan
+CAL,10,6442.0,nan
+CAL,20,6419.0,nan
+CAL,30,6606.5,nan
+CAL,40,6461.5,nan
+CAL,50,6401.0,nan
+CAL,60,6359.0,nan
+CAL,70,6330.5,nan
+CAL,80,6302.0,nan
+CAL,90,6281.5,nan
+CAL,100,6259.5,nan
+CAL,110,6242.0,nan
+CAL,120,6226.5,4.647
+CAL,130,6211.0,3.651
+CAL,140,6198.0,3.504
+CAL,150,6183.5,6.654
+CAL,160,6170.0,4.629
+CAL,170,6164.0,3.781
+CAL,180,6149.0,3.363
+CAL,190,6146.0,2.962
+CAL,200,6130.5,2.762
+CAL,210,6125.5,2.517
+CAL,220,6115.5,2.329
+CAL,230,6109.0,2.155
+CAL,240,6101.5,2.030
+CAL,250,6095.5,1.878
+CAL,260,6086.5,1.816
+CAL,270,6080.0,1.689
+CAL,280,6074.5,1.560
+CAL,290,6070.0,1.537
+CAL,300,6065.0,1.376
+CAL,310,6063.5,1.352
+CAL,320,6055.0,1.240
+CAL,330,6052.0,1.208
+CAL,340,6044.5,1.168
+CAL,350,6041.5,1.111
+CAL,360,6036.5,1.071
+CAL,370,6034.0,1.014
+CAL,380,6027.5,0.974
+CAL,390,6025.0,0.909
+CAL,400,6022.0,0.868
+CAL,410,6015.0,0.910
+CAL,420,6013.5,0.853
+CAL,430,6013.0,0.837
+CAL,440,6007.5,0.788
+CAL,450,6004.5,0.788
+CAL,460,6005.5,0.647
+CAL,470,6000.0,0.690
+CAL,480,5998.0,0.640
+CAL,490,5997.5,0.607
+CAL,500,5994.0,0.557
+CAL,510,5991.0,0.566
+CAL,520,5989.0,0.549
+CAL,530,5987.5,0.458
+CAL,540,5997.0,0.275
+CAL,550,5985.0,0.467
+CAL,560,5983.5,0.400
+CAL,570,5981.0,0.392
+CAL,580,5983.0,0.375
+CAL,590,5978.5,0.359
+CAL,600,5977.5,0.342
+CAL_FIN,530,602,si,-8.36
+# Luz estable desde el segundo 530. Deriva total -8.36 %.
+Mira los 28 LED. Todos se ven del mismo color (MEZCLA), sin ninguno distinto?
+--> Enter si, N no.
+GREF,MEZCLA,200,0.1294,5965.0
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (sin hacer)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE E. LUXOMETRO CON LA MEZCLA (unos 10 minutos)
+1. El luxometro va siempre en su calza, con la ventanita a la altura del sensor.
+2. Primero lo llevas bajo M1, M2, M3 y M4. Luego queda bajo el modulo de referencia.
+3. En cada lectura espera unos 5 s a que la pantalla se quede quieta.
+--> Cuando este listo, pulsa Enter.
+Cero. Tapa por completo la ventanita del luxometro y lee la pantalla.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+LUXCERO,0
+
+==================================================
+UNIFORMIDAD
+Destapa el luxometro y ponlo en su calza bajo M1.
+--> Cuando este listo, pulsa Enter.
+Luz de fondo. Los LED estan apagados. Lee el luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+COLS_UNIF,modulo,lux,S,lux_norm
+Pon el luxometro bajo M1.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4560 lux.
+UNIF,M1,4560,6076.5,4560.0
+Pon el luxometro bajo M2.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4700 lux.
+UNIF,M2,4700,6022.5,4742.1
+Pon el luxometro bajo M3.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3800 lux.
+UNIF,M3,3800,6023.8,3833.3
+Pon el luxometro bajo M4.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3412 lux.
+UNIF,M4,3412,6049.0,3427.5
+UNIF_RES,M1,1.1896,10.13
+UNIF_RES,M2,1.2371,14.52
+UNIF_RES,M3,1.0000,-7.43
+UNIF_RES,M4,0.8941,-17.22
+REF,M3,4140.7
+Deja el luxometro fijo bajo M3. Te pedire 10 lecturas seguidas sin moverlo.
+COLS_REPET,i,lux,S,lux_norm
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3860 lux.
+REPET,1,3860,6038.2,3860.0
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3856 lux.
+REPET,2,3856,6024.2,3865.0
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPET,3,3855,6023.5,3864.4
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPET,4,3855,6023.2,3864.6
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPET,5,3855,6023.0,3864.8
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPET,6,3855,6023.0,3864.8
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3852 lux.
+REPET,7,3852,6022.0,3862.4
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3854 lux.
+REPET,8,3854,6019.2,3866.2
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3854 lux.
+REPET,9,3854,6018.8,3866.5
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPET,10,3855,6019.0,3867.3
+REPET_RES,10,3864.6,0.054
+Ahora 5 veces. Antes de cada lectura saca el luxometro del soporte y vuelve a ponerlo.
+COLS_REPOS,i,lux,S,lux_norm
+
+==================================================
+REPOSICIONAMIENTO
+Saca y vuelve a poner el luxometro.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3850 lux.
+REPOS,1,3850,6021.0,3850.0
+
+==================================================
+REPOSICIONAMIENTO
+Saca y vuelve a poner el luxometro.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3860 lux.
+REPOS,2,3860,6017.2,3862.4
+
+==================================================
+REPOSICIONAMIENTO
+Saca y vuelve a poner el luxometro.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPOS,3,3855,6015.8,3858.4
+
+==================================================
+REPOSICIONAMIENTO
+Saca y vuelve a poner el luxometro.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPOS,4,3855,6011.8,3860.9
+
+==================================================
+REPOSICIONAMIENTO
+Saca y vuelve a poner el luxometro.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+REPOS,5,3855,6011.5,3861.1
+REPOS_RES,5,3858.6,0.130
+Ahora 4 veces. Antes de cada lectura gira el luxometro 90 grados sobre su eje, sin moverlo de sitio.
+COLS_ROT,i,lux,S,lux_norm
+
+==================================================
+CENTRADO
+Gira el luxometro 90 grados.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3600 lux.
+ROT,1,3600,5963.0,3600.0
+
+==================================================
+CENTRADO
+Gira el luxometro 90 grados.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3880 lux.
+ROT,2,3880,5962.2,3880.5
+
+==================================================
+CENTRADO
+Gira el luxometro 90 grados.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3855 lux.
+ROT,3,3855,5961.2,3856.1
+
+==================================================
+CENTRADO
+Gira el luxometro 90 grados.
+--> Cuando este listo, pulsa Enter.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3860 lux.
+ROT,4,3860,5960.8,3861.5
+ROT_RES,4,3799.5,5.251
+# Referencia M3. Repetibilidad CV 0.05 %, reposicionamiento CV 0.13 %, centrado 5.25 %
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE F. CURVAS (unos 30 minutos por repeticion)
+Hay 0 de 135 puntos medidos o saltados.
+Enter continua, 0 empieza de cero, o escribe el numero de un punto para repetir solo ese.
+No hay lectura de control inicial. Se empieza de cero.
+Cuantas repeticiones (1 a 3)? Recomendado 3.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 3 .
+
+==================================================
+PREPARACION
+1. Luxometro fijo bajo el modulo de referencia. NO lo muevas hasta terminar la fase G.
+2. Nada de manos ni sombras. Tapa la pantalla del computador si alumbra el luxometro.
+--> Cuando este listo, pulsa Enter.
+El luxometro va en su calza bajo M3.
+Luz de fondo. Los LED estan apagados. Lee el luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+GEO,30.00,0.00,0,1.00000
+Mira los 28 LED. Todos se ven del mismo color (ROJO), sin ninguno distinto?
+--> Enter si, N no.
+GREF,ROJO,120,0.0766,2139.0
+Mira los 28 LED. Todos se ven del mismo color (AZUL), sin ninguno distinto?
+--> Enter si, N no.
+GREF,AZUL,68,0.1934,1671.0
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+Lectura de control inicial con la mezcla a brillo de trabajo.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3870 lux.
+DATO,CTRL,0,1,0,200,MEZCLA,255,145,200,200,1732875,19,1,6119.00,6047.00,0.00,6083.00,-1.184,0,0.1284,3870,DERIVA,118.00,205.50,1281.50,316.00,48.50,1656.50,803.00,64.50,780.25,416.50,457.50,28.50,1203.75
+# Punto rechazado (DERIVA). Enter lo repite, S lo salta, Q sale de la fase.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3858 lux.
+DATO,CTRL,0,1,0,200,MEZCLA,255,145,200,200,1853129,15,1,6044.00,6034.00,0.00,6039.00,-0.166,0,0.1287,3858,OK,117.00,203.50,1278.50,316.00,48.00,1636.50,799.00,64.00,777.00,413.50,450.25,27.75,1195.00
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+
+PUNTO 1 de 135. Repeticion 1, subiendo, nivel 30, MEZCLA a brillo 30.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 700 lux.
+DATO,F,1,1,0,30,MEZCLA,255,145,30,30,1932722,34,1,973.00,987.00,0.00,980.00,1.429,0,0.1270,700,DERIVA,19.50,33.00,200.50,49.00,8.00,275.00,126.00,10.00,123.50,67.50,78.00,4.00,195.00
+# Punto rechazado (DERIVA). Enter lo repite, S lo salta, Q sale de la fase.
+# Fase F. 0 de 135 puntos aceptados, 0 saltados.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+Faltan puntos de la fase F.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE A. REVISION INICIAL (unos 3 minutos)
+1. Revisa el sensor y la cadena de LED.
+2. Primero se enciende cada LED en orden, uno por uno.
+3. Luego te preguntare que modulo se enciende y cual es el LED del centro.
+--> Cuando este listo, pulsa Enter.
+ID,part_id,0x81,esperado,0x81,revision,0x00
+Bloque 1 de la cadena encendido. Que modulo es (1 a 4)?
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1 .
+MAPA,1,M1
+Bloque 2 de la cadena encendido. Que modulo es (1 a 4)?
+--> Escribe solo el numero y pulsa Enter.
+Recibido 4 .
+MAPA,2,M4
+Bloque 3 de la cadena encendido. Que modulo es (1 a 4)?
+--> Escribe solo el numero y pulsa Enter.
+Recibido 3 .
+MAPA,3,M3
+Bloque 4 de la cadena encendido. Que modulo es (1 a 4)?
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2 .
+MAPA,4,M2
+# Orden de la cadena M1, M4, M3, M2
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+En M1 hay un solo LED encendido. Es el del centro?
+--> Enter si, N no.
+CENTRO,6
+# Mezcla a brillo 100. Suma PAR 3334 cuentas, 0 lecturas descartadas por el bus
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+Faltan puntos de la fase F.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (0 de 135 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE F. CURVAS (unos 30 minutos por repeticion)
+Hay 0 de 135 puntos medidos o saltados.
+Enter continua, 0 empieza de cero, o escribe el numero de un punto para repetir solo ese.
+Cuantas repeticiones (1 a 3)? Recomendado 3.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1 .
+
+==================================================
+PREPARACION
+1. Luxometro fijo bajo el modulo de referencia. NO lo muevas hasta terminar la fase G.
+2. Nada de manos ni sombras. Tapa la pantalla del computador si alumbra el luxometro.
+--> Cuando este listo, pulsa Enter.
+El luxometro va en su calza bajo M3.
+Luz de fondo. Los LED estan apagados. Lee el luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+GEO,30.00,0.00,0,1.00000
+Mira los 28 LED. Todos se ven del mismo color (ROJO), sin ninguno distinto?
+--> Enter si, N no.
+GREF,ROJO,120,0.0767,2138.5
+Mira los 28 LED. Todos se ven del mismo color (AZUL), sin ninguno distinto?
+--> Enter si, N no.
+GREF,AZUL,68,0.1937,1672.5
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+Lectura de control inicial con la mezcla a brillo de trabajo.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3916 lux.
+DATO,CTRL,0,1,0,200,MEZCLA,255,145,200,200,2976190,15,1,6112.00,6089.00,0.00,6100.50,-0.377,0,0.1282,3916,OK,118.50,206.50,1283.75,315.75,49.00,1662.50,804.00,64.00,783.50,418.00,460.00,28.50,1206.00
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+
+PUNTO 1 de 45. Repeticion 1, subiendo, nivel 30, MEZCLA a brillo 30.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 702 lux.
+DATO,F,1,1,0,30,MEZCLA,255,145,30,30,3031264,30,1,977.00,981.00,0.00,979.00,0.409,0,0.1276,702,OK,19.00,33.00,201.00,49.00,8.00,274.00,126.00,10.00,123.50,68.00,77.50,4.00,194.50
+
+PUNTO 2 de 45. Repeticion 1, subiendo, nivel 30, ROJO a brillo 30.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 268 lux.
+DATO,F,2,1,0,30,ROJO,255,0,30,30,3065544,15,1,568.00,570.00,0.00,569.00,0.351,0,0.0778,268,OK,14.00,17.00,13.00,8.00,3.00,276.00,123.00,8.00,10.00,33.00,71.50,4.50,119.00
+
+PUNTO 3 de 45. Repeticion 1, subiendo, nivel 30, AZUL a brillo 17.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 454 lux.
+DATO,F,3,1,0,30,AZUL,0,255,17,17,3099812,15,1,424.00,424.00,0.00,424.00,0.000,0,0.1910,454,OK,6.00,17.00,190.00,40.50,5.00,3.00,4.00,2.00,115.00,35.75,8.00,0.00,78.00
+
+PUNTO 4 de 45. Repeticion 1, subiendo, nivel 60, MEZCLA a brillo 60.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1418 lux.
+DATO,F,4,1,0,60,MEZCLA,255,145,60,60,3141381,15,1,1990.00,1990.00,0.00,1990.00,0.000,0,0.1263,1418,OK,39.00,68.00,405.00,97.50,16.00,562.50,254.00,20.00,250.00,138.00,160.00,9.00,395.25
+
+PUNTO 5 de 45. Repeticion 1, subiendo, nivel 60, ROJO a brillo 60.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 537 lux.
+DATO,F,5,1,0,60,ROJO,255,0,60,60,3176262,15,1,1153.50,1154.00,0.00,1153.75,0.043,0,0.0789,537,OK,29.00,34.00,26.00,17.00,6.00,560.50,246.00,17.00,20.00,68.00,146.50,9.00,241.00
+
+PUNTO 6 de 45. Repeticion 1, subiendo, nivel 60, AZUL a brillo 34.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 900 lux.
+DATO,F,6,1,0,60,AZUL,0,255,34,34,3211162,15,1,850.00,851.00,0.00,850.50,0.118,0,0.1895,900,OK,11.00,34.00,381.00,81.00,9.75,7.00,8.00,4.00,232.00,71.00,16.00,0.00,157.50
+
+PUNTO 7 de 45. Repeticion 1, subiendo, nivel 90, MEZCLA a brillo 90.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2082 lux.
+DATO,F,7,1,0,90,MEZCLA,255,145,90,90,3251258,15,1,2976.00,2971.50,0.00,2973.75,-0.151,0,0.1261,2082,OK,59.00,101.00,605.00,146.00,23.00,841.00,379.00,30.00,374.00,206.00,239.75,14.00,590.50
+
+PUNTO 8 de 45. Repeticion 1, subiendo, nivel 90, ROJO a brillo 90.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 791 lux.
+DATO,F,8,1,0,90,ROJO,255,0,90,90,3284341,15,1,1724.00,1724.50,0.00,1724.25,0.029,0,0.0789,791,OK,43.00,51.50,39.00,25.75,9.75,837.00,369.00,25.00,30.00,101.00,218.75,13.50,360.00
+
+PUNTO 9 de 45. Repeticion 1, subiendo, nivel 90, AZUL a brillo 51.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1352 lux.
+DATO,F,9,1,0,90,AZUL,0,255,51,51,3322136,15,1,1272.00,1275.00,0.00,1273.50,0.236,0,0.1896,1352,OK,16.00,51.00,571.50,121.00,14.00,10.00,12.00,6.00,347.50,106.50,24.00,0.00,236.00
+
+PUNTO 10 de 45. Repeticion 1, subiendo, nivel 120, MEZCLA a brillo 120.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2665 lux.
+DATO,F,10,1,0,120,MEZCLA,255,145,120,120,3379462,16,1,3934.50,3915.00,0.00,3924.75,-0.497,0,0.1263,2665,OK,78.00,133.50,801.00,193.00,31.00,1106.50,501.50,40.00,494.00,271.50,314.50,18.00,779.00
+
+PUNTO 11 de 45. Repeticion 1, subiendo, nivel 120, ROJO a brillo 120.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1028 lux.
+DATO,F,11,1,0,120,ROJO,255,0,120,120,3422536,15,1,2273.00,2273.00,0.00,2273.00,0.000,0,0.0789,1028,OK,57.00,68.00,51.00,34.00,13.00,1102.00,489.00,33.00,39.00,133.00,286.50,18.00,475.00
+
+PUNTO 12 de 45. Repeticion 1, subiendo, nivel 120, AZUL a brillo 68.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1798 lux.
+DATO,F,12,1,0,120,AZUL,0,255,68,68,3460695,15,1,1693.00,1694.00,0.00,1693.50,0.059,0,0.1906,1798,OK,22.00,67.00,759.50,162.00,19.00,13.00,16.00,7.00,461.50,142.00,31.00,1.00,313.75
+
+PUNTO 13 de 45. Repeticion 1, subiendo, nivel 150, MEZCLA a brillo 150.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3206 lux.
+DATO,F,13,1,0,150,MEZCLA,255,145,150,150,3496943,20,1,4842.00,4820.50,0.00,4831.25,-0.445,0,0.1267,3206,OK,95.50,164.50,992.00,240.00,38.00,1353.50,621.00,49.00,610.25,333.50,382.50,22.25,957.00
+
+PUNTO 14 de 45. Repeticion 1, subiendo, nivel 150, ROJO a brillo 150.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1259 lux.
+DATO,F,14,1,0,150,ROJO,255,0,150,150,3534161,15,1,2802.00,2801.00,0.00,2801.50,-0.036,0,0.0785,1259,OK,70.00,84.00,63.00,42.00,15.75,1358.00,608.00,41.00,48.00,162.00,351.00,22.00,586.00
+
+PUNTO 15 de 45. Repeticion 1, subiendo, nivel 150, AZUL a brillo 85.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2207 lux.
+DATO,F,15,1,0,150,AZUL,0,255,85,85,3567085,15,1,2109.00,2114.00,0.00,2111.50,0.237,0,0.1909,2207,OK,27.00,84.00,947.00,202.50,23.50,16.00,20.00,9.00,575.00,177.00,39.00,1.00,391.50
+
+PUNTO 16 de 45. Repeticion 1, subiendo, nivel 180, MEZCLA a brillo 180.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3746 lux.
+DATO,F,16,1,0,180,MEZCLA,255,145,180,180,3632716,26,1,5748.50,5717.00,0.00,5732.75,-0.549,0,0.1270,3746,OK,113.50,195.50,1180.50,287.00,45.50,1599.00,738.50,59.00,725.75,395.50,451.50,26.75,1135.50
+
+PUNTO 17 de 45. Repeticion 1, subiendo, nivel 180, ROJO a brillo 180.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1489 lux.
+DATO,F,17,1,0,180,ROJO,255,0,180,180,3674711,15,1,3322.00,3324.00,0.00,3323.00,0.060,0,0.0779,1489,OK,83.00,99.00,75.00,49.00,18.00,1609.50,726.00,49.00,57.00,191.00,414.75,26.00,695.00
+
+PUNTO 18 de 45. Repeticion 1, subiendo, nivel 180, AZUL a brillo 102.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2599 lux.
+DATO,F,18,1,0,180,AZUL,0,255,102,102,3707225,15,1,2528.00,2530.00,0.00,2529.00,0.079,0,0.1911,2599,OK,33.00,101.00,1134.50,243.00,28.00,19.00,24.00,11.00,687.50,212.50,47.00,1.00,468.00
+
+PUNTO 19 de 45. Repeticion 1, subiendo, nivel 210, MEZCLA a brillo 210.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4220 lux.
+DATO,F,19,1,0,210,MEZCLA,255,145,210,210,3761460,35,1,6592.00,6568.00,0.00,6580.00,-0.365,0,0.1272,4220,OK,129.50,224.00,1365.50,332.00,52.00,1822.00,853.50,68.00,838.00,453.00,510.50,30.50,1300.50
+
+PUNTO 20 de 45. Repeticion 1, subiendo, nivel 210, ROJO a brillo 210.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1686 lux.
+DATO,F,20,1,0,210,ROJO,255,0,210,210,3794208,15,1,3809.00,3811.00,0.00,3810.00,0.052,0,0.0772,1686,OK,95.00,113.00,86.00,56.00,21.00,1842.50,842.50,57.00,66.00,217.00,471.00,30.00,795.50
+
+PUNTO 21 de 45. Repeticion 1, subiendo, nivel 210, AZUL a brillo 119.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2980 lux.
+DATO,F,21,1,0,210,AZUL,0,255,119,119,3844613,15,1,2938.00,2942.00,0.00,2940.00,0.136,0,0.1915,2980,OK,38.00,117.00,1319.25,282.50,33.00,23.00,28.00,13.00,798.00,248.00,54.00,1.00,543.50
+
+PUNTO 22 de 45. Repeticion 1, subiendo, nivel 240, MEZCLA a brillo 240.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4683 lux.
+DATO,F,22,1,0,240,MEZCLA,255,145,240,240,3903905,33,1,7425.50,7385.00,0.00,7405.25,-0.547,0,0.1274,4683,OK,145.00,252.00,1546.50,376.00,59.00,2035.50,967.75,77.00,947.50,508.50,567.25,34.50,1462.25
+
+PUNTO 23 de 45. Repeticion 1, subiendo, nivel 240, ROJO a brillo 240.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1874 lux.
+DATO,F,23,1,0,240,ROJO,255,0,240,240,3945011,15,1,4280.00,4280.00,0.00,4280.00,0.000,0,0.0768,1874,OK,106.00,127.00,96.50,63.00,24.00,2066.50,957.50,65.00,74.00,241.50,524.50,34.00,894.00
+
+PUNTO 24 de 45. Repeticion 1, subiendo, nivel 240, AZUL a brillo 136.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3358 lux.
+DATO,F,24,1,0,240,AZUL,0,255,136,136,4029791,15,1,3346.50,3350.50,0.00,3348.50,0.119,0,0.1919,3358,OK,43.00,133.00,1502.25,322.50,37.00,26.00,32.00,14.25,908.00,283.00,62.00,1.00,619.50
+
+PUNTO 25 de 45. Repeticion 1, bajando, nivel 210, MEZCLA a brillo 210.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4218 lux.
+DATO,F,25,1,1,210,MEZCLA,255,145,210,210,4085109,22,1,6578.00,6559.00,0.00,6568.50,-0.289,0,0.1270,4218,OK,128.50,223.50,1365.25,331.00,52.00,1815.50,855.50,68.00,838.00,451.75,507.75,30.00,1298.00
+
+PUNTO 26 de 45. Repeticion 1, bajando, nivel 210, ROJO a brillo 210.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1680 lux.
+DATO,F,26,1,1,210,ROJO,255,0,210,210,4117432,15,1,3797.00,3799.00,0.00,3798.00,0.053,0,0.0771,1680,OK,94.00,112.50,85.50,56.00,21.00,1834.50,844.00,57.00,66.00,216.00,468.00,30.00,793.25
+
+PUNTO 27 de 45. Repeticion 1, bajando, nivel 210, AZUL a brillo 119.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2980 lux.
+DATO,F,27,1,1,210,AZUL,0,255,119,119,4156807,15,1,2937.00,2943.00,0.00,2940.00,0.204,0,0.1914,2980,OK,38.00,117.00,1319.00,282.00,33.00,22.50,28.00,13.00,798.25,248.00,54.50,1.00,543.50
+
+PUNTO 28 de 45. Repeticion 1, bajando, nivel 180, MEZCLA a brillo 180.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3741 lux.
+DATO,F,28,1,1,180,MEZCLA,255,145,180,180,4205379,15,1,5728.50,5713.00,0.00,5720.75,-0.271,0,0.1266,3741,OK,112.00,194.75,1181.00,285.00,45.00,1592.50,741.50,59.00,726.50,394.50,448.50,26.00,1131.50
+
+PUNTO 29 de 45. Repeticion 1, bajando, nivel 180, ROJO a brillo 180.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1480 lux.
+DATO,F,29,1,1,180,ROJO,255,0,180,180,4238416,15,1,3313.00,3312.00,0.00,3312.50,-0.030,0,0.0776,1480,OK,82.00,98.25,74.25,49.00,18.00,1603.50,729.00,49.00,57.00,190.00,412.00,26.00,691.75
+
+PUNTO 30 de 45. Repeticion 1, bajando, nivel 180, AZUL a brillo 102.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2595 lux.
+DATO,F,30,1,1,180,AZUL,0,255,102,102,4273107,15,1,2526.00,2529.00,0.00,2527.50,0.119,0,0.1905,2595,OK,32.00,100.00,1134.50,241.00,28.00,19.00,24.00,11.00,688.50,212.75,47.00,1.00,467.50
+
+PUNTO 31 de 45. Repeticion 1, bajando, nivel 150, MEZCLA a brillo 150.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3213 lux.
+DATO,F,31,1,1,150,MEZCLA,255,145,150,150,4313723,15,1,4841.00,4820.00,0.00,4830.50,-0.435,0,0.1263,3213,OK,95.00,164.50,992.75,239.00,38.00,1351.50,623.50,49.00,612.00,333.50,382.00,22.00,956.25
+
+PUNTO 32 de 45. Repeticion 1, bajando, nivel 150, ROJO a brillo 150.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1265 lux.
+DATO,F,32,1,1,150,ROJO,255,0,150,150,4363345,15,1,2801.00,2806.00,0.00,2803.50,0.178,0,0.0779,1265,OK,69.50,83.50,63.00,41.00,15.00,1358.00,611.50,41.00,49.00,162.25,350.75,22.00,585.50
+
+PUNTO 33 de 45. Repeticion 1, bajando, nivel 150, AZUL a brillo 85.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 202 lux.
+DATO,F,33,1,1,150,AZUL,0,255,85,85,4404872,15,1,2111.00,2115.00,0.00,2113.00,0.189,0,0.1900,202,OK,27.00,84.00,949.00,201.00,23.00,16.00,20.00,9.00,576.50,177.00,39.00,1.00,391.50
+
+PUNTO 34 de 45. Repeticion 1, bajando, nivel 120, MEZCLA a brillo 120.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2679 lux.
+DATO,F,34,1,1,120,MEZCLA,255,145,120,120,4456828,15,1,3930.50,3922.50,0.00,3926.50,-0.204,0,0.1260,2679,OK,77.25,134.00,801.00,192.00,31.00,1106.00,503.50,40.00,495.00,271.50,314.50,18.00,778.50
+
+PUNTO 35 de 45. Repeticion 1, bajando, nivel 120, ROJO a brillo 120.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1039 lux.
+DATO,F,35,1,1,120,ROJO,255,0,120,120,4491776,15,1,2282.00,2283.00,0.00,2282.50,0.044,0,0.0786,1039,OK,57.00,68.00,51.00,33.75,13.00,1107.00,492.00,33.00,39.25,133.00,288.50,18.00,476.50
+
+PUNTO 36 de 45. Repeticion 1, bajando, nivel 120, AZUL a brillo 68.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1806 lux.
+DATO,F,36,1,1,120,AZUL,0,255,68,68,4526708,15,1,1696.00,1697.00,0.00,1696.50,0.059,0,0.1893,1806,OK,22.00,67.50,761.75,160.00,19.00,13.00,16.00,7.00,463.50,142.00,31.00,0.25,314.00
+
+PUNTO 37 de 45. Repeticion 1, bajando, nivel 90, MEZCLA a brillo 90.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2095 lux.
+DATO,F,37,1,1,90,MEZCLA,255,145,90,90,4573035,15,1,2993.00,2988.50,0.00,2990.75,-0.150,0,0.1256,2095,OK,59.00,102.00,607.00,145.00,23.00,848.00,381.00,30.00,376.00,207.50,242.50,14.00,593.50
+
+PUNTO 38 de 45. Repeticion 1, bajando, nivel 90, ROJO a brillo 90.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 802 lux.
+DATO,F,38,1,1,90,ROJO,255,0,90,90,4607342,15,1,1740.00,1741.00,0.00,1740.50,0.057,0,0.0793,802,OK,43.00,52.00,39.00,26.00,10.00,845.00,371.00,25.00,30.00,103.00,222.00,13.25,363.00
+
+PUNTO 39 de 45. Repeticion 1, bajando, nivel 90, AZUL a brillo 51.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1356 lux.
+DATO,F,39,1,1,90,AZUL,0,255,51,51,4637864,15,1,1276.00,1277.00,0.00,1276.50,0.078,0,0.1882,1356,OK,16.00,51.00,573.50,120.00,14.00,10.00,12.00,6.00,349.75,106.00,23.75,0.00,236.50
+
+PUNTO 40 de 45. Repeticion 1, bajando, nivel 60, MEZCLA a brillo 60.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1446 lux.
+DATO,F,40,1,1,60,MEZCLA,255,145,60,60,4680937,15,1,2024.00,2023.00,0.00,2023.50,-0.049,0,0.1255,1446,OK,40.00,69.00,408.00,97.00,16.00,577.50,256.00,20.00,253.00,141.00,166.25,9.00,402.00
+
+PUNTO 41 de 45. Repeticion 1, bajando, nivel 60, ROJO a brillo 60.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 555 lux.
+DATO,F,41,1,1,60,ROJO,255,0,60,60,4712595,15,1,1182.00,1182.00,0.00,1182.00,0.000,0,0.0803,555,OK,29.50,36.00,26.50,17.00,7.00,575.00,248.00,17.00,20.25,71.00,152.00,9.00,247.00
+
+PUNTO 42 de 45. Repeticion 1, bajando, nivel 60, AZUL a brillo 34.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 906 lux.
+DATO,F,42,1,1,60,AZUL,0,255,34,34,4746732,15,1,854.00,855.00,0.00,854.50,0.117,0,0.1882,906,OK,11.00,34.00,383.25,80.00,10.00,7.00,8.00,4.00,234.50,71.00,16.00,0.00,158.00
+
+PUNTO 43 de 45. Repeticion 1, bajando, nivel 30, MEZCLA a brillo 30.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 736 lux.
+DATO,F,43,1,1,30,MEZCLA,255,145,30,30,4779081,15,1,1021.00,1022.50,0.00,1021.75,0.147,0,0.1248,736,OK,20.25,35.00,204.75,48.00,8.00,293.50,128.00,10.00,127.00,71.00,85.00,5.00,203.00
+
+PUNTO 44 de 45. Repeticion 1, bajando, nivel 30, ROJO a brillo 30.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 288 lux.
+DATO,F,44,1,1,30,ROJO,255,0,30,30,4815265,15,1,598.00,598.00,0.00,598.00,0.000,0,0.0803,288,OK,15.00,18.00,13.00,9.00,3.00,291.75,124.00,8.00,10.00,36.00,78.00,4.75,125.00
+
+PUNTO 45 de 45. Repeticion 1, bajando, nivel 30, AZUL a brillo 17.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 458 lux.
+DATO,F,45,1,1,30,AZUL,0,255,17,17,4844063,15,1,427.00,427.00,0.00,427.00,0.000,0,0.1874,458,OK,6.00,17.00,192.00,40.00,5.00,3.00,4.00,2.00,117.50,35.00,8.00,0.00,79.00
+# Fase F. 45 de 45 puntos aceptados, 0 saltados.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (45 de 45 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE F. CURVAS (unos 30 minutos por repeticion)
+Hay 45 de 45 puntos medidos o saltados.
+Enter continua, 0 empieza de cero, o escribe el numero de un punto para repetir solo ese.
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+
+PUNTO 33 de 45. Repeticion 1, bajando, nivel 150, AZUL a brillo 85.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2201 lux.
+DATO,F,33,1,1,150,AZUL,0,255,85,85,5032576,15,1,2112.00,2117.50,0.00,2114.75,0.260,0,0.1899,2201,OK,27.00,84.00,949.00,200.50,23.75,16.00,20.00,9.00,577.50,177.00,39.00,1.00,391.50
+# Fase F. 45 de 45 puntos aceptados, 0 saltados.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (45 de 45 puntos)
+G  Validacion (0 de 4, control final no)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE G. VALIDACION (unos 5 minutos)
+Mezcla en 4 brillos que no entran al ajuste y una lectura de control al final.
+--> Cuando este listo, pulsa Enter.
+El luxometro sigue en la misma posicion y distancia que en la fase F?
+--> Enter si, N no.
+COLS_DATO,fase,k,rep,dir,nivel,config,R,B,brillo,brillo_real,ms,est_s,estable,S_antes,S_despues,S_amb,S,dS_pct,lect_verde,g,lux,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+
+VALIDACION 1 de 4. Mezcla a brillo 45.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 1091 lux.
+DATO,G,1,1,0,45,MEZCLA,255,145,45,45,5121855,17,1,1518.00,1526.00,0.00,1522.00,0.526,0,0.1259,1091,OK,30.00,52.00,310.50,74.00,12.00,429.00,192.00,15.00,192.50,105.50,123.50,7.00,302.00
+
+VALIDACION 2 de 4. Mezcla a brillo 105.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 2402 lux.
+DATO,G,2,1,0,105,MEZCLA,255,145,105,105,5167234,15,1,3492.00,3488.00,0.00,3490.00,-0.115,0,0.1258,2402,OK,69.00,119.00,711.50,169.75,27.00,985.00,444.00,35.00,441.00,242.00,281.50,16.00,691.50
+
+VALIDACION 3 de 4. Mezcla a brillo 165.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 3536 lux.
+DATO,G,3,1,0,165,MEZCLA,255,145,165,165,5211433,15,1,5365.00,5357.00,0.00,5361.00,-0.149,0,0.1260,3536,OK,105.50,183.00,1098.50,263.00,42.00,1504.00,688.00,54.00,679.75,370.50,426.50,25.00,1060.00
+
+VALIDACION 4 de 4. Mezcla a brillo 225.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4535 lux.
+DATO,G,4,1,0,225,MEZCLA,255,145,225,225,5247320,21,1,7130.50,7114.50,0.00,7122.50,-0.225,0,0.1266,4535,OK,139.50,243.50,1472.50,354.00,56.50,1978.00,922.50,73.00,909.00,490.50,555.50,33.00,1405.00
+
+Lectura de control final con la mezcla a brillo de trabajo.
+Esperando a que la luz se estabilice (15 a 90 s). No muevas nada.
+Ahora lee la pantalla del luxometro.
+--> Escribe el numero del luxometro y pulsa Enter (Q sale de la fase).
+Recibido 4086 lux.
+DATO,CTRL,1,1,0,200,MEZCLA,255,145,200,200,5278574,15,1,6345.00,6339.00,0.00,6342.00,-0.095,0,0.1264,4086,OK,124.00,216.00,1306.50,315.00,50.00,1767.50,824.00,65.00,805.75,436.50,496.50,29.00,1252.50
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (45 de 45 puntos)
+G  Validacion (4 de 4, control final si)
+H  Ajustes y constantes (sin calcular)
+I  Prueba del lazo
+L  Lectura continua del sensor
+CONST_ENTRADA,K_ROJO,37.7300,K_AZUL,17.8000,z0,0.000,f_geo_F,1.00000,lux0_F,0,f_geo_G,1.00000,lux0_G,0,reps,1
+COLS_AJUSTE,dominio,forma,n,a,b,c,R2,RMSE,res_max_pct,res_rms_pct,t_intercepto,intercepto_significativo
+AJUSTE,LUX_ROJO,lineal,15,0.433807,38.341,0,0.999635,9.577,6.41,1.98,6.31,si
+AJUSTE,LUX_ROJO,origen,15,0.446854,0,0,0.998517,19.31,7.22,3.12,0.00,-
+AJUSTE,LUX_AZUL,lineal,15,0.998189,66.111,0,0.999000,28.72,7.78,3.09,3.74,si
+AJUSTE,LUX_AZUL,origen,15,1.02745,0,0,0.997923,41.39,4.21,2.71,0.00,-
+AJUSTE,LUX_MEZCLA,lineal,15,0.61892,185.804,0,0.998244,51.94,12.78,4.62,5.66,si
+AJUSTE,LUX_MEZCLA,origen,15,0.655519,0,0,0.993922,96.64,9.00,5.31,0.00,-
+COLS_SUMA,rep,dir,nivel,lux_mezcla,lux_rojo_mas_azul,dif_lux_pct,S_mezcla,S_rojo_mas_azul,dif_S_pct,f_rojo,PPFD_mezcla,PPFD_colores
+SUMA,1,0,30,702.0,722.0,-2.77,979.0,993.0,-1.41,0.3712,31.705,32.609
+SUMA,1,0,60,1418.0,1437.0,-1.32,1990.0,2004.2,-0.71,0.3737,63.938,64.795
+SUMA,1,0,90,2082.0,2143.0,-2.85,2973.8,2997.8,-0.80,0.3691,94.161,96.920
+SUMA,1,0,120,2665.0,2826.0,-5.70,3924.8,3966.5,-1.05,0.3638,120.951,128.257
+SUMA,1,0,150,3206.0,3466.0,-7.50,4831.2,4913.0,-1.66,0.3632,145.553,157.357
+SUMA,1,0,180,3746.0,4088.0,-8.37,5732.8,5852.0,-2.04,0.3642,169.959,185.476
+SUMA,1,0,210,4220.0,4666.0,-9.56,6580.0,6750.0,-2.52,0.3613,191.828,212.102
+SUMA,1,0,240,4683.0,5232.0,-10.49,7405.2,7628.5,-2.93,0.3582,213.313,238.320
+SUMA,1,1,210,4218.0,4660.0,-9.48,6568.5,6738.0,-2.52,0.3605,191.840,211.943
+SUMA,1,1,180,3741.0,4075.0,-8.20,5720.8,5840.0,-2.04,0.3632,169.848,185.013
+SUMA,1,1,150,3213.0,3466.0,-7.30,4830.5,4918.2,-1.78,0.3650,145.706,157.179
+SUMA,1,1,120,2679.0,2845.0,-5.83,3926.5,3979.0,-1.32,0.3652,121.472,128.998
+SUMA,1,1,90,2095.0,2158.0,-2.92,2990.8,3017.0,-0.87,0.3716,94.592,97.436
+SUMA,1,1,60,1446.0,1461.0,-1.03,2023.5,2036.5,-0.64,0.3799,64.935,65.609
+SUMA,1,1,30,736.0,746.0,-1.34,1021.8,1025.0,-0.32,0.3861,32.916,33.364
+FRACCION_ROJO,pendiente,-9.8348e-05,intercepto,0.380336,R2,0.7576
+AJUSTE,PPFD_MEZCLA,lineal,15,0.0282482,7.69893,0,0.998442,2.233,11.51,4.35,5.45,si
+AJUSTE,PPFD_COLORES,lineal,15,0.031137,2.95821,0,0.999628,1.24,4.53,1.75,3.81,si
+AJUSTE,PPFD_MEZCLA,origen,15,0.0297647,0,0,0.994879,4.049,8.09,4.83,0.00,-
+AJUSTE,PPFD_COLORES,origen,15,0.0317061,0,0,0.999213,1.804,3.45,1.75,0.00,-
+AJUSTE,PPFD_MEZCLA,cuadratico,15,0.0331758,0.129968,-6.07002e-07,0.999932,0.4669,1.45,0.58,0.00,-
+AJUSTE,PPFD_COLORES,cuadratico,15,0.0336818,-1.03511,-3.05677e-07,0.999961,0.4023,1.53,0.59,0.00,-
+COLS_VALID,brillo,S,lux,f_rojo,PPFD_ref,modelo,forma,PPFD_pred,err_pct
+VALID,45,1522.0,1091,0.3759,49.122,PPFD_MEZCLA,lineal,50.693,3.20
+VALID,45,1522.0,1091,0.3759,49.122,PPFD_MEZCLA,origen,45.302,-7.78
+VALID,45,1522.0,1091,0.3759,49.122,PPFD_COLORES,lineal,50.349,2.50
+VALID,45,1522.0,1091,0.3759,49.122,PPFD_COLORES,origen,48.257,-1.76
+VALID,105,3490.0,2402,0.3700,108.569,PPFD_MEZCLA,lineal,106.285,-2.10
+VALID,105,3490.0,2402,0.3700,108.569,PPFD_MEZCLA,origen,103.879,-4.32
+VALID,105,3490.0,2402,0.3700,108.569,PPFD_COLORES,lineal,111.626,2.82
+VALID,105,3490.0,2402,0.3700,108.569,PPFD_COLORES,origen,110.654,1.92
+VALID,165,5361.0,3536,0.3641,160.445,PPFD_MEZCLA,lineal,159.137,-0.81
+VALID,165,5361.0,3536,0.3641,160.445,PPFD_MEZCLA,origen,159.568,-0.55
+VALID,165,5361.0,3536,0.3641,160.445,PPFD_COLORES,lineal,169.884,5.88
+VALID,165,5361.0,3536,0.3641,160.445,PPFD_COLORES,origen,169.976,5.94
+VALID,225,7122.5,4535,0.3582,206.568,PPFD_MEZCLA,lineal,208.896,1.13
+VALID,225,7122.5,4535,0.3582,206.568,PPFD_MEZCLA,origen,211.999,2.63
+VALID,225,7122.5,4535,0.3582,206.568,PPFD_COLORES,lineal,224.731,8.79
+VALID,225,7122.5,4535,0.3582,206.568,PPFD_COLORES,origen,225.827,9.32
+VALID_RES,PPFD_MEZCLA,lineal,4,3.20,2.04
+VALID_RES,PPFD_MEZCLA,origen,4,7.78,4.65
+VALID_RES,PPFD_COLORES,lineal,4,8.79,5.61
+VALID_RES,PPFD_COLORES,origen,4,9.32,5.68
+COLS_REPIT,config,dir,nivel,n,cv_pct
+COLS_HIST,config,nivel,dif_bajando_subiendo_pct
+HIST,MEZCLA,30,0.457
+HIST,MEZCLA,60,0.286
+HIST,MEZCLA,90,0.052
+HIST,MEZCLA,120,0.481
+HIST,MEZCLA,150,0.234
+HIST,MEZCLA,180,0.076
+HIST,MEZCLA,210,0.128
+HIST,ROJO,30,2.251
+HIST,ROJO,60,0.882
+HIST,ROJO,90,0.444
+HIST,ROJO,120,0.649
+HIST,ROJO,150,0.405
+HIST,ROJO,180,-0.289
+HIST,ROJO,210,-0.041
+HIST,AZUL,30,0.172
+HIST,AZUL,60,0.195
+HIST,AZUL,90,0.060
+HIST,AZUL,120,0.267
+HIST,AZUL,150,-0.425
+HIST,AZUL,180,-0.095
+HIST,AZUL,210,0.000
+CONTROL,6100.5,3916,6342.0,4086,0.368
+COLS_INCERT,componente,u_pct
+INCERT,luxometro,2.43
+INCERT,factores_k,15.57
+INCERT,distancia,1.66
+INCERT,repetibilidad,0.05
+INCERT,reposicionamiento,0.13
+INCERT,ajuste,4.35
+INCERT,combinada,16.44
+INCERT,expandida_k2,32.87
+BANDA_K,PPFD_min_pct,-20.0,PPFD_max_pct,33.9
+# Con el setpoint de 100 umol, el PPFD real queda entre 67 y 133 (U = 32.9 %, k = 2). Los factores k solos dan de 80 a 134.
+COLS_CRITERIO,criterio,valor,comparacion,umbral,resultado
+CRITERIO,R2_rojo,0.9996,>=,0.99,cumple
+CRITERIO,residuo_max_rojo_pct,6.409,<,3,NO cumple
+CRITERIO,R2_azul,0.999,>=,0.99,cumple
+CRITERIO,residuo_max_azul_pct,7.785,<,3,NO cumple
+CRITERIO,validacion_err_max_pct,3.198,<,5,cumple
+CRITERIO,repetibilidad_cv_max_pct,0,<,2,cumple
+CRITERIO,suma_colores_max_pct,10.49,<,3,NO cumple
+CRITERIO,calentamiento,1,=,1,cumple
+CRITERIO,puntos_aceptados_corruptos,0,=,0,cumple
+CRITERIO,control_geometria_pct,0.3679,<,2,cumple
+HISTERESIS_MAX,2.251
+CONST,PPFD_A,0.0282482,PPFD_B,7.69893,modelo,PPFD_MEZCLA,forma,lineal,senal,suma10_PAR_neta_512X
+# Constantes para Luz. PPFD_A = 0.0282482, PPFD_B = 7.69893 (PPFD_MEZCLA, lineal).
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (45 de 45 puntos)
+G  Validacion (4 de 4, control final si)
+H  Ajustes y constantes (calculadas)
+I  Prueba del lazo
+L  Lectura continua del sensor
+
+==================================================
+FASE I. PRUEBA DEL LAZO (unos 10 minutos)
+El lazo corrige fuera de +-10 % y para dentro de +-5 %, con pasos de 5 cada segundo.
+1. Sensor en su posicion. El luxometro ya no hace falta.
+2. Tres cambios de 60 a 100 umol y luego M3 baja a la mitad durante 30 s.
+3. No toques nada. Enter detiene la prueba.
+--> Cuando este listo, pulsa Enter.
+# Constantes PPFD = 0.0282482 * S + 7.69893
+COLS_LAZO,t_s,tramo,setpoint,ppfd,error,en_banda_10,corrigiendo,brillo_antes,brillo_despues,saturado
+COLS_LAZO_MET,tramo,setpoint,setpoint_anterior,duracion_s,establecimiento_s,error_estacionario_pct,sobreimpulso_pct,desviacion_max_pct
+LAZO,0.0,INICIO_60,60,98.43,-38.43,0,1,100,95,0
+LAZO,1.0,INICIO_60,60,94.08,-34.08,0,1,95,90,0
+LAZO,2.0,INICIO_60,60,89.56,-29.56,0,1,90,85,0
+LAZO,3.0,INICIO_60,60,85.10,-25.10,0,1,85,80,0
+LAZO,4.0,INICIO_60,60,80.61,-20.61,0,1,80,75,0
+LAZO,5.0,INICIO_60,60,76.77,-16.77,0,1,75,70,0
+LAZO,6.0,INICIO_60,60,72.13,-12.13,0,1,70,65,0
+LAZO,7.0,INICIO_60,60,67.59,-7.59,0,1,65,60,0
+LAZO,8.0,INICIO_60,60,62.95,-2.95,1,0,60,60,0
+LAZO,9.0,INICIO_60,60,62.98,-2.98,1,0,60,60,0
+LAZO,10.0,INICIO_60,60,63.01,-3.01,1,0,60,60,0
+LAZO,11.0,INICIO_60,60,63.01,-3.01,1,0,60,60,0
+LAZO,12.0,INICIO_60,60,63.07,-3.07,1,0,60,60,0
+LAZO,13.0,INICIO_60,60,63.04,-3.04,1,0,60,60,0
+LAZO,14.0,INICIO_60,60,63.07,-3.07,1,0,60,60,0
+LAZO,15.0,INICIO_60,60,63.09,-3.09,1,0,60,60,0
+LAZO,16.0,INICIO_60,60,63.15,-3.15,1,0,60,60,0
+LAZO,17.0,INICIO_60,60,63.18,-3.18,1,0,60,60,0
+LAZO,18.0,INICIO_60,60,63.18,-3.18,1,0,60,60,0
+LAZO,19.0,INICIO_60,60,63.18,-3.18,1,0,60,60,0
+LAZO,20.0,INICIO_60,60,63.21,-3.21,1,0,60,60,0
+LAZO,21.1,INICIO_60,60,63.23,-3.23,1,0,60,60,0
+LAZO,22.1,INICIO_60,60,63.23,-3.23,1,0,60,60,0
+LAZO,23.1,INICIO_60,60,63.35,-3.35,1,0,60,60,0
+LAZO,24.1,INICIO_60,60,63.29,-3.29,1,0,60,60,0
+LAZO,25.1,INICIO_60,60,63.26,-3.26,1,0,60,60,0
+LAZO,26.1,INICIO_60,60,63.35,-3.35,1,0,60,60,0
+LAZO,27.1,INICIO_60,60,63.29,-3.29,1,0,60,60,0
+LAZO,28.1,INICIO_60,60,63.40,-3.40,1,0,60,60,0
+LAZO,29.1,INICIO_60,60,63.35,-3.35,1,0,60,60,0
+LAZO,30.1,INICIO_60,60,63.40,-3.40,1,0,60,60,0
+LAZO,31.1,INICIO_60,60,63.43,-3.43,1,0,60,60,0
+LAZO,32.1,INICIO_60,60,63.38,-3.38,1,0,60,60,0
+LAZO,33.1,INICIO_60,60,63.46,-3.46,1,0,60,60,0
+LAZO,34.1,INICIO_60,60,63.46,-3.46,1,0,60,60,0
+LAZO,35.1,INICIO_60,60,63.46,-3.46,1,0,60,60,0
+LAZO,36.1,INICIO_60,60,63.49,-3.49,1,0,60,60,0
+LAZO,37.1,INICIO_60,60,63.49,-3.49,1,0,60,60,0
+LAZO,38.1,INICIO_60,60,63.49,-3.49,1,0,60,60,0
+LAZO,39.1,INICIO_60,60,63.52,-3.52,1,0,60,60,0
+LAZO,40.1,INICIO_60,60,63.55,-3.55,1,0,60,60,0
+LAZO,41.1,INICIO_60,60,63.55,-3.55,1,0,60,60,0
+LAZO,42.1,INICIO_60,60,63.55,-3.55,1,0,60,60,0
+LAZO,43.1,INICIO_60,60,63.57,-3.57,1,0,60,60,0
+LAZO,44.1,INICIO_60,60,63.55,-3.55,1,0,60,60,0
+LAZO,45.2,INICIO_60,60,63.60,-3.60,1,0,60,60,0
+LAZO,46.2,INICIO_60,60,63.60,-3.60,1,0,60,60,0
+LAZO,47.2,INICIO_60,60,63.63,-3.63,1,0,60,60,0
+LAZO,48.2,INICIO_60,60,63.66,-3.66,1,0,60,60,0
+LAZO,49.2,INICIO_60,60,63.63,-3.63,1,0,60,60,0
+LAZO,50.2,INICIO_60,60,63.66,-3.66,1,0,60,60,0
+LAZO,51.2,INICIO_60,60,63.63,-3.63,1,0,60,60,0
+LAZO,52.2,INICIO_60,60,63.69,-3.69,1,0,60,60,0
+LAZO,53.2,INICIO_60,60,63.66,-3.66,1,0,60,60,0
+LAZO,54.2,INICIO_60,60,63.69,-3.69,1,0,60,60,0
+LAZO,55.2,INICIO_60,60,63.66,-3.66,1,0,60,60,0
+LAZO,56.2,INICIO_60,60,63.72,-3.72,1,0,60,60,0
+LAZO,57.2,INICIO_60,60,63.69,-3.69,1,0,60,60,0
+LAZO,58.2,INICIO_60,60,63.72,-3.72,1,0,60,60,0
+LAZO,59.2,INICIO_60,60,63.72,-3.72,1,0,60,60,0
+LAZO_MET,INICIO_60,60,0,60.2,8.0,-5.96,nan,64.05
+LAZO,60.2,R1_100,100,63.74,36.26,0,1,60,65,0
+LAZO,61.2,R1_100,100,68.43,31.57,0,1,65,70,0
+LAZO,62.2,R1_100,100,73.15,26.85,0,1,70,75,0
+LAZO,63.2,R1_100,100,77.92,22.08,0,1,75,80,0
+LAZO,64.2,R1_100,100,81.91,18.09,0,1,80,85,0
+LAZO,65.2,R1_100,100,86.51,13.49,0,1,85,90,0
+LAZO,66.2,R1_100,100,91.23,8.77,1,1,90,95,0
+LAZO,67.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,68.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,69.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,70.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,71.2,R1_100,100,95.78,4.22,1,0,95,95,0
+LAZO,72.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,73.2,R1_100,100,95.75,4.25,1,0,95,95,0
+LAZO,74.2,R1_100,100,95.75,4.25,1,0,95,95,0
+LAZO,75.2,R1_100,100,95.80,4.20,1,0,95,95,0
+LAZO,76.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,77.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,78.3,R1_100,100,95.75,4.25,1,0,95,95,0
+LAZO,79.3,R1_100,100,95.75,4.25,1,0,95,95,0
+LAZO,80.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,81.3,R1_100,100,95.78,4.22,1,0,95,95,0
+LAZO,82.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,83.3,R1_100,100,95.78,4.22,1,0,95,95,0
+LAZO,84.3,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,85.3,R1_100,100,95.75,4.25,1,0,95,95,0
+LAZO,86.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,87.3,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,88.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,89.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,90.3,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,91.3,R1_100,100,95.72,4.28,1,0,95,95,0
+LAZO,92.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,93.3,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,94.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,95.3,R1_100,100,95.58,4.42,1,0,95,95,0
+LAZO,96.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,97.3,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,98.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,99.3,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,100.3,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,101.4,R1_100,100,95.58,4.42,1,0,95,95,0
+LAZO,102.4,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,103.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,104.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,105.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,106.4,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,107.4,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,108.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,109.4,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,110.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,111.4,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,112.4,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,113.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,114.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,115.4,R1_100,100,95.58,4.42,1,0,95,95,0
+LAZO,116.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,117.4,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,118.4,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,119.4,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,120.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,121.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,122.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,123.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,124.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,125.4,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,126.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,127.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,128.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,129.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,130.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,131.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,132.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,133.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,134.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,135.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,136.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,137.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,138.5,R1_100,100,95.58,4.42,1,0,95,95,0
+LAZO,139.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,140.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,141.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,142.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,143.5,R1_100,100,95.69,4.31,1,0,95,95,0
+LAZO,144.5,R1_100,100,95.61,4.39,1,0,95,95,0
+LAZO,145.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO,146.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,147.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,148.5,R1_100,100,95.64,4.36,1,0,95,95,0
+LAZO,149.5,R1_100,100,95.66,4.34,1,0,95,95,0
+LAZO_MET,R1_100,100,60,90.3,6.0,4.36,0.0,36.26
+LAZO,150.5,R1_60,60,95.66,-35.66,0,1,95,90,0
+LAZO,151.6,R1_60,60,90.97,-30.97,0,1,90,85,0
+LAZO,152.6,R1_60,60,86.43,-26.43,0,1,85,80,0
+LAZO,153.6,R1_60,60,81.77,-21.77,0,1,80,75,0
+LAZO,154.6,R1_60,60,77.73,-17.73,0,1,75,70,0
+LAZO,155.6,R1_60,60,73.07,-13.07,0,1,70,65,0
+LAZO,156.6,R1_60,60,68.35,-8.35,0,1,65,60,0
+LAZO,157.6,R1_60,60,63.63,-3.63,1,1,60,55,0
+LAZO,158.6,R1_60,60,58.91,1.09,1,0,55,55,0
+LAZO,159.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,160.6,R1_60,60,58.94,1.06,1,0,55,55,0
+LAZO,161.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,162.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,163.6,R1_60,60,58.94,1.06,1,0,55,55,0
+LAZO,164.6,R1_60,60,58.94,1.06,1,0,55,55,0
+LAZO,165.6,R1_60,60,59.00,1.00,1,0,55,55,0
+LAZO,166.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,167.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,168.6,R1_60,60,59.03,0.97,1,0,55,55,0
+LAZO,169.6,R1_60,60,58.97,1.03,1,0,55,55,0
+LAZO,170.6,R1_60,60,59.03,0.97,1,0,55,55,0
+LAZO,171.6,R1_60,60,59.03,0.97,1,0,55,55,0
+LAZO,172.6,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,173.6,R1_60,60,59.00,1.00,1,0,55,55,0
+LAZO,174.6,R1_60,60,59.03,0.97,1,0,55,55,0
+LAZO,175.6,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,176.6,R1_60,60,59.08,0.92,1,0,55,55,0
+LAZO,177.6,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,178.6,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,179.6,R1_60,60,59.08,0.92,1,0,55,55,0
+LAZO,180.6,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,181.6,R1_60,60,59.11,0.89,1,0,55,55,0
+LAZO,182.6,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,183.7,R1_60,60,59.11,0.89,1,0,55,55,0
+LAZO,184.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,185.7,R1_60,60,59.11,0.89,1,0,55,55,0
+LAZO,186.7,R1_60,60,59.17,0.83,1,0,55,55,0
+LAZO,187.7,R1_60,60,59.08,0.92,1,0,55,55,0
+LAZO,188.7,R1_60,60,59.11,0.89,1,0,55,55,0
+LAZO,189.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,190.7,R1_60,60,59.05,0.95,1,0,55,55,0
+LAZO,191.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,192.7,R1_60,60,59.17,0.83,1,0,55,55,0
+LAZO,193.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,194.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,195.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,196.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,197.7,R1_60,60,59.14,0.86,1,0,55,55,0
+LAZO,198.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,199.7,R1_60,60,59.17,0.83,1,0,55,55,0
+LAZO,200.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,201.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,202.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,203.7,R1_60,60,59.22,0.78,1,0,55,55,0
+LAZO,204.7,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,205.7,R1_60,60,59.22,0.78,1,0,55,55,0
+LAZO,206.7,R1_60,60,59.25,0.75,1,0,55,55,0
+LAZO,207.7,R1_60,60,59.22,0.78,1,0,55,55,0
+LAZO,208.8,R1_60,60,59.20,0.80,1,0,55,55,0
+LAZO,209.8,R1_60,60,59.25,0.75,1,0,55,55,0
+LAZO_MET,R1_60,60,100,60.2,7.0,1.40,2.7,59.44
+LAZO,210.8,R2_100,100,59.25,40.75,0,1,55,60,0
+LAZO,211.8,R2_100,100,64.03,35.97,0,1,60,65,0
+LAZO,212.8,R2_100,100,68.80,31.20,0,1,65,70,0
+LAZO,213.8,R2_100,100,73.55,26.45,0,1,70,75,0
+LAZO,214.8,R2_100,100,78.26,21.74,0,1,75,80,0
+LAZO,215.8,R2_100,100,82.25,17.75,0,1,80,85,0
+LAZO,216.8,R2_100,100,86.96,13.04,0,1,85,90,0
+LAZO,217.8,R2_100,100,91.60,8.40,1,1,90,95,0
+LAZO,218.8,R2_100,100,96.26,3.74,1,0,95,95,0
+LAZO,219.8,R2_100,100,96.23,3.77,1,0,95,95,0
+LAZO,220.8,R2_100,100,96.23,3.77,1,0,95,95,0
+LAZO,221.8,R2_100,100,96.17,3.83,1,0,95,95,0
+LAZO,222.8,R2_100,100,96.20,3.80,1,0,95,95,0
+LAZO,223.8,R2_100,100,96.20,3.80,1,0,95,95,0
+LAZO,224.8,R2_100,100,96.12,3.88,1,0,95,95,0
+LAZO,225.8,R2_100,100,96.14,3.86,1,0,95,95,0
+LAZO,226.8,R2_100,100,96.14,3.86,1,0,95,95,0
+LAZO,227.8,R2_100,100,96.14,3.86,1,0,95,95,0
+LAZO,228.8,R2_100,100,96.12,3.88,1,0,95,95,0
+LAZO,229.8,R2_100,100,96.14,3.86,1,0,95,95,0
+LAZO,230.8,R2_100,100,96.09,3.91,1,0,95,95,0
+LAZO,231.8,R2_100,100,96.09,3.91,1,0,95,95,0
+LAZO,232.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,233.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,234.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,235.8,R2_100,100,96.09,3.91,1,0,95,95,0
+LAZO,236.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,237.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,238.8,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,239.8,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,240.9,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,241.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,242.9,R2_100,100,96.12,3.88,1,0,95,95,0
+LAZO,243.9,R2_100,100,96.09,3.91,1,0,95,95,0
+LAZO,244.9,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,245.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,246.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,247.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,248.9,R2_100,100,96.09,3.91,1,0,95,95,0
+LAZO,249.9,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,250.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,251.9,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,252.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,253.9,R2_100,100,96.06,3.94,1,0,95,95,0
+LAZO,254.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,255.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,256.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,257.9,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,258.9,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,259.9,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,260.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,261.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,262.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,263.9,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,264.9,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,266.0,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,267.0,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,268.0,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,269.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,270.0,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,271.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,272.0,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,273.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,274.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,275.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,276.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,277.0,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,278.0,R2_100,100,95.89,4.11,1,0,95,95,0
+LAZO,279.0,R2_100,100,95.86,4.14,1,0,95,95,0
+LAZO,280.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,281.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,282.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,283.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,284.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,285.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,286.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,287.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,288.0,R2_100,100,95.97,4.03,1,0,95,95,0
+LAZO,289.0,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,290.0,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,291.1,R2_100,100,95.89,4.11,1,0,95,95,0
+LAZO,292.1,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,293.1,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO,294.1,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,295.1,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,296.1,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,297.1,R2_100,100,96.00,4.00,1,0,95,95,0
+LAZO,298.1,R2_100,100,96.03,3.97,1,0,95,95,0
+LAZO,299.1,R2_100,100,95.92,4.08,1,0,95,95,0
+LAZO,300.1,R2_100,100,95.95,4.05,1,0,95,95,0
+LAZO_MET,R2_100,100,60,90.3,7.0,4.05,0.0,40.75
+LAZO,301.1,R2_60,60,95.97,-35.97,0,1,95,90,0
+LAZO,302.1,R2_60,60,91.29,-31.29,0,1,90,85,0
+LAZO,303.1,R2_60,60,86.62,-26.62,0,1,85,80,0
+LAZO,304.1,R2_60,60,81.99,-21.99,0,1,80,75,0
+LAZO,305.1,R2_60,60,78.01,-18.01,0,1,75,70,0
+LAZO,306.1,R2_60,60,73.29,-13.29,0,1,70,65,0
+LAZO,307.1,R2_60,60,68.49,-8.49,0,1,65,60,0
+LAZO,308.1,R2_60,60,63.86,-3.86,1,1,60,55,0
+LAZO,309.1,R2_60,60,59.11,0.89,1,0,55,55,0
+LAZO,310.1,R2_60,60,59.11,0.89,1,0,55,55,0
+LAZO,311.1,R2_60,60,59.11,0.89,1,0,55,55,0
+LAZO,312.1,R2_60,60,59.05,0.95,1,0,55,55,0
+LAZO,313.1,R2_60,60,59.11,0.89,1,0,55,55,0
+LAZO,314.1,R2_60,60,59.14,0.86,1,0,55,55,0
+LAZO,315.1,R2_60,60,59.14,0.86,1,0,55,55,0
+LAZO,316.1,R2_60,60,59.17,0.83,1,0,55,55,0
+LAZO,317.1,R2_60,60,59.17,0.83,1,0,55,55,0
+LAZO,318.1,R2_60,60,59.17,0.83,1,0,55,55,0
+LAZO,319.1,R2_60,60,59.20,0.80,1,0,55,55,0
+LAZO,320.1,R2_60,60,59.17,0.83,1,0,55,55,0
+LAZO,321.1,R2_60,60,59.20,0.80,1,0,55,55,0
+LAZO,322.1,R2_60,60,59.17,0.83,1,0,55,55,0
+LAZO,323.2,R2_60,60,59.20,0.80,1,0,55,55,0
+LAZO,324.2,R2_60,60,59.22,0.78,1,0,55,55,0
+LAZO,325.2,R2_60,60,59.25,0.75,1,0,55,55,0
+LAZO,326.2,R2_60,60,59.25,0.75,1,0,55,55,0
+LAZO,327.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,328.2,R2_60,60,59.22,0.78,1,0,55,55,0
+LAZO,329.2,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,330.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,331.2,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,332.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,333.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,334.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,335.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,336.2,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,337.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,338.2,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,339.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,340.2,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,341.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,342.2,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,343.2,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,344.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,345.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,346.2,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,347.2,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,348.3,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,349.3,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,350.3,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,351.3,R2_60,60,59.28,0.72,1,0,55,55,0
+LAZO,352.3,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,353.3,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,354.3,R2_60,60,59.31,0.69,1,0,55,55,0
+LAZO,355.3,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,356.3,R2_60,60,59.34,0.66,1,0,55,55,0
+LAZO,357.3,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,358.3,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO,359.3,R2_60,60,59.39,0.61,1,0,55,55,0
+LAZO,360.3,R2_60,60,59.36,0.64,1,0,55,55,0
+LAZO_MET,R2_60,60,100,60.2,7.0,1.12,2.4,59.96
+LAZO,361.3,R3_100,100,59.36,40.64,0,1,55,60,0
+LAZO,362.3,R3_100,100,64.17,35.83,0,1,60,65,0
+LAZO,363.3,R3_100,100,68.97,31.03,0,1,65,70,0
+LAZO,364.3,R3_100,100,73.69,26.31,0,1,70,75,0
+LAZO,365.3,R3_100,100,78.43,21.57,0,1,75,80,0
+LAZO,366.3,R3_100,100,82.44,17.56,0,1,80,85,0
+LAZO,367.3,R3_100,100,87.10,12.90,0,1,85,90,0
+LAZO,368.3,R3_100,100,91.91,8.09,1,1,90,95,0
+LAZO,369.3,R3_100,100,96.48,3.52,1,0,95,95,0
+LAZO,370.3,R3_100,100,96.45,3.55,1,0,95,95,0
+LAZO,371.3,R3_100,100,96.43,3.57,1,0,95,95,0
+LAZO,372.3,R3_100,100,96.43,3.57,1,0,95,95,0
+LAZO,373.3,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,374.3,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,375.3,R3_100,100,96.40,3.60,1,0,95,95,0
+LAZO,376.3,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,377.3,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,378.3,R3_100,100,96.40,3.60,1,0,95,95,0
+LAZO,379.4,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,380.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,381.4,R3_100,100,96.34,3.66,1,0,95,95,0
+LAZO,382.4,R3_100,100,96.34,3.66,1,0,95,95,0
+LAZO,383.4,R3_100,100,96.37,3.63,1,0,95,95,0
+LAZO,384.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,385.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,386.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,387.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,388.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,389.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,390.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,391.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,392.4,R3_100,100,96.31,3.69,1,0,95,95,0
+LAZO,393.4,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,394.4,R3_100,100,96.34,3.66,1,0,95,95,0
+LAZO,395.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,396.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,397.4,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,398.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,399.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,400.4,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,401.4,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,402.4,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,403.4,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,404.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,405.5,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,406.5,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,407.5,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,408.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,409.5,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,410.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,411.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,412.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,413.5,R3_100,100,96.29,3.71,1,0,95,95,0
+LAZO,414.5,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,415.5,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,416.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,417.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,418.5,R3_100,100,96.26,3.74,1,0,95,95,0
+LAZO,419.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,420.5,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,421.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,422.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,423.5,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,424.5,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,425.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,426.5,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,427.5,R3_100,100,96.12,3.88,1,0,95,95,0
+LAZO,428.5,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,429.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,430.6,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,431.6,R3_100,100,96.23,3.77,1,0,95,95,0
+LAZO,432.6,R3_100,100,96.20,3.80,1,0,95,95,0
+LAZO,433.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,434.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,435.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,436.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,437.6,R3_100,100,96.09,3.91,1,0,95,95,0
+LAZO,438.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,439.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,440.6,R3_100,100,96.12,3.88,1,0,95,95,0
+LAZO,441.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,442.6,R3_100,100,96.12,3.88,1,0,95,95,0
+LAZO,443.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,444.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,445.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,446.6,R3_100,100,96.14,3.86,1,0,95,95,0
+LAZO,447.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO,448.6,R3_100,100,96.12,3.88,1,0,95,95,0
+LAZO,449.6,R3_100,100,96.09,3.91,1,0,95,95,0
+LAZO,450.6,R3_100,100,96.17,3.83,1,0,95,95,0
+LAZO_MET,R3_100,100,60,90.3,7.0,3.85,0.0,40.64
+# PERTURBACION. M3 a la mitad.
+LAZO,451.6,PERTURBACION,100,83.86,16.14,0,1,95,100,0
+LAZO,452.6,PERTURBACION,100,87.87,12.13,0,1,100,105,0
+LAZO,453.6,PERTURBACION,100,91.62,8.38,1,1,105,110,0
+LAZO,454.6,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,455.6,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,456.6,PERTURBACION,100,95.38,4.62,1,0,110,110,0
+LAZO,457.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,458.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,459.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,460.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,461.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,462.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,463.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,464.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,465.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,466.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,467.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,468.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,469.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,470.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,471.7,PERTURBACION,100,95.32,4.68,1,0,110,110,0
+LAZO,472.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,473.7,PERTURBACION,100,95.35,4.65,1,0,110,110,0
+LAZO,474.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,475.7,PERTURBACION,100,95.27,4.73,1,0,110,110,0
+LAZO,476.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,477.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,478.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,479.7,PERTURBACION,100,95.30,4.70,1,0,110,110,0
+LAZO,480.7,PERTURBACION,100,95.27,4.73,1,0,110,110,0
+LAZO_MET,PERTURBACION,100,100,30.1,2.0,5.43,nan,16.14
+# M3 restablecido.
+LAZO,481.8,RECUPERACION,100,109.36,-9.36,1,0,110,110,0
+LAZO,482.8,RECUPERACION,100,109.28,-9.28,1,0,110,110,0
+LAZO,483.8,RECUPERACION,100,109.25,-9.25,1,0,110,110,0
+LAZO,484.8,RECUPERACION,100,109.19,-9.19,1,0,110,110,0
+LAZO,485.8,RECUPERACION,100,109.19,-9.19,1,0,110,110,0
+LAZO,486.8,RECUPERACION,100,109.11,-9.11,1,0,110,110,0
+LAZO,487.8,RECUPERACION,100,109.22,-9.22,1,0,110,110,0
+LAZO,488.8,RECUPERACION,100,109.11,-9.11,1,0,110,110,0
+LAZO,489.8,RECUPERACION,100,109.17,-9.17,1,0,110,110,0
+LAZO,490.8,RECUPERACION,100,109.05,-9.05,1,0,110,110,0
+LAZO,491.8,RECUPERACION,100,109.17,-9.17,1,0,110,110,0
+LAZO,492.8,RECUPERACION,100,109.08,-9.08,1,0,110,110,0
+LAZO,493.8,RECUPERACION,100,109.05,-9.05,1,0,110,110,0
+LAZO,494.8,RECUPERACION,100,109.03,-9.03,1,0,110,110,0
+LAZO,495.8,RECUPERACION,100,109.08,-9.08,1,0,110,110,0
+LAZO,496.8,RECUPERACION,100,109.05,-9.05,1,0,110,110,0
+LAZO,497.8,RECUPERACION,100,109.08,-9.08,1,0,110,110,0
+LAZO,498.8,RECUPERACION,100,109.05,-9.05,1,0,110,110,0
+LAZO,499.8,RECUPERACION,100,109.05,-9.05,1,0,110,110,0
+LAZO,500.8,RECUPERACION,100,109.00,-9.00,1,0,110,110,0
+LAZO,501.8,RECUPERACION,100,109.00,-9.00,1,0,110,110,0
+LAZO,502.8,RECUPERACION,100,108.97,-8.97,1,0,110,110,0
+LAZO,503.8,RECUPERACION,100,109.00,-9.00,1,0,110,110,0
+LAZO,504.8,RECUPERACION,100,108.94,-8.94,1,0,110,110,0
+LAZO,505.8,RECUPERACION,100,108.94,-8.94,1,0,110,110,0
+LAZO,506.8,RECUPERACION,100,108.97,-8.97,1,0,110,110,0
+LAZO,507.9,RECUPERACION,100,108.94,-8.94,1,0,110,110,0
+LAZO,508.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,509.9,RECUPERACION,100,108.83,-8.83,1,0,110,110,0
+LAZO,510.9,RECUPERACION,100,108.94,-8.94,1,0,110,110,0
+LAZO,511.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,512.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,513.9,RECUPERACION,100,108.80,-8.80,1,0,110,110,0
+LAZO,514.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,515.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,516.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,517.9,RECUPERACION,100,108.86,-8.86,1,0,110,110,0
+LAZO,518.9,RECUPERACION,100,108.86,-8.86,1,0,110,110,0
+LAZO,519.9,RECUPERACION,100,108.88,-8.88,1,0,110,110,0
+LAZO,520.9,RECUPERACION,100,108.83,-8.83,1,0,110,110,0
+LAZO,521.9,RECUPERACION,100,108.77,-8.77,1,0,110,110,0
+LAZO,522.9,RECUPERACION,100,108.77,-8.77,1,0,110,110,0
+LAZO,523.9,RECUPERACION,100,108.77,-8.77,1,0,110,110,0
+LAZO,524.9,RECUPERACION,100,108.74,-8.74,1,0,110,110,0
+LAZO,525.9,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,526.9,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,527.9,RECUPERACION,100,108.69,-8.69,1,0,110,110,0
+LAZO,528.9,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,529.9,RECUPERACION,100,108.69,-8.69,1,0,110,110,0
+LAZO,530.9,RECUPERACION,100,108.74,-8.74,1,0,110,110,0
+LAZO,531.9,RECUPERACION,100,108.77,-8.77,1,0,110,110,0
+LAZO,533.0,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,534.0,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,535.0,RECUPERACION,100,108.74,-8.74,1,0,110,110,0
+LAZO,536.0,RECUPERACION,100,108.74,-8.74,1,0,110,110,0
+LAZO,537.0,RECUPERACION,100,108.74,-8.74,1,0,110,110,0
+LAZO,538.0,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,539.0,RECUPERACION,100,108.80,-8.80,1,0,110,110,0
+LAZO,540.0,RECUPERACION,100,108.71,-8.71,1,0,110,110,0
+LAZO,541.0,RECUPERACION,100,108.69,-8.69,1,0,110,110,0
+LAZO_MET,RECUPERACION,100,100,60.2,0.0,-8.78,nan,9.36
+Prueba del lazo terminada.
+
+==================================================
+MENU. Escribe la letra de la fase y pulsa Enter. Orden recomendado A, C, D, E, F, G, H, I.
+A  Revision inicial (cadena M1, M4, M3, M2, LED central 6)
+C  Linea base, sensor tapado (guardada)
+D  Calentamiento (hecho en esta sesion)
+E  Luxometro con la mezcla (referencia M3)
+F  Curvas (45 de 45 puntos)
+G  Validacion (4 de 4, control final si)
+H  Ajustes y constantes (calculadas)
+I  Prueba del lazo
+L  Lectura continua del sensor

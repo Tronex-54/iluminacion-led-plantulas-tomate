@@ -1,0 +1,5 @@
+color,modelo,puntos,c0_lux,c1_lux_por_cuenta,c2,R2,RMSE_lux
+ROJO,lineal,3,9.85421,0.50045,,0.99979,6.1
+AZUL,lineal,3,42.9051,0.848266,,0.99963,16.9
+MEZCLA,lineal,6,-226.823,0.680465,,0.90389,334.8
+MEZCLA,cuadratico,6,71.2795,0.40537,4.66758e-05,0.91285,318.8

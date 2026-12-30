@@ -1,0 +1,11 @@
+k en la ESP32 37.730 y 17.800. k calculados aqui 37.729 y 17.799. Coinciden.
+Los ajustes de la ESP32 y los de Python coinciden.
+Validacion PPFD_MEZCLA lineal. Error maximo 3.20 %, RMS 2.04 %.
+Validacion PPFD_MEZCLA origen. Error maximo 7.78 %, RMS 4.65 %.
+Validacion PPFD_MEZCLA cuadratico. Error maximo 0.45 %, RMS 0.25 %.
+Validacion PPFD_COLORES lineal. Error maximo 8.79 %, RMS 5.61 %.
+Validacion PPFD_COLORES origen. Error maximo 9.32 %, RMS 5.68 %.
+Validacion PPFD_COLORES cuadratico. Error maximo 8.13 %, RMS 5.55 %.
+Modelo elegido PPFD_MEZCLA cuadratico.
+Constantes de la ESP32 para Luz. PPFD_A = 0.0331758, PPFD_B = 0.129968, PPFD_C = -6.07002e-07 (PPFD_MEZCLA, cuadratico).
+Las metricas del lazo coinciden.

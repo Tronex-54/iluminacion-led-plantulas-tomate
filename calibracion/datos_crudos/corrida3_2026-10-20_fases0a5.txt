@@ -1,0 +1,866 @@
+--- Terminal on COM6 | 115200 8-N-1
+--- Available filters and text transformations: debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[  1035][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: base NOT_FOUND
+[  1044][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cc NOT_FOUND
+# AS7343 DETECTADO
+# CALIBRACION AS7343
+# NUM_LED=28 TOPE_MA=1500 MEZCLA_R=255 MEZCLA_B=145 ATIME=29 ASTEP=599 GANANCIA=512X F_MEZCLA=30.9
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: no)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (sin hacer)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+Escribe solo un numero del 0 al 5.
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: no)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (sin hacer)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+
+==================================================
+FASE 0. IDENTIFICAR MODULOS
+Los modulos estan encendidos asi.
+M1 ROJO. M2 VERDE. M3 AZUL. M4 BLANCO.
+Marca cada modulo con cinta (M1, M2, M3, M4) para no depender del programa.
+--> Cuando este listo, pulsa Enter.
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: no)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (sin hacer)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+
+==================================================
+FASE 1. LINEA BASE (unos 2 minutos)
+Mide lo que el sensor marca sin nada de luz, para restarlo despues.
+1. Deja el cuarto oscuro y los LED apagados.
+2. Tapa la ventanita del sensor con algo opaco (cinta negra, un tapon o la palma de la mano bien pegada).
+3. No lo muevas mientras mide. Veras filas que empiezan con BASE.
+--> Cuando este listo, pulsa Enter.
+COLS_BASE,ganancia,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR
+BASE,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,16.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,32.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,64.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,128.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,256.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+BASE,1024.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+BASE,2048.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0
+Linea base guardada. Ya puedes destapar el sensor.
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: si)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (sin hacer)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+
+==================================================
+FASE 2. BARRIDO DE GANANCIAS (unos 3 minutos, automatica)
+Registro de como responde el sensor en cada ganancia. Tu no escribes nada.
+1. Destapa el sensor y dejalo en su posicion de trabajo, sin moverlo.
+2. Los LED se encenderan y apagaran solos. Mantente lejos y sin hacer sombra.
+--> Cuando este listo, pulsa Enter.
+COLS_SWEEP,ganancia,brillo,max_canal,suma_PAR,desv_PAR,cv_pct,lecturas_saturadas,lecturas_descartadas,cumple_margen
+SWEEP,8.0,25,2,5.0,0.00,0.00,0,0,-
+SWEEP,8.0,255,23,73.0,0.00,0.00,0,0,si
+SWEEP,16.0,25,8,28.0,0.74,2.65,0,0,-
+SWEEP,16.0,255,47,152.0,0.00,0.00,0,0,si
+SWEEP,32.0,25,28,111.0,0.00,0.00,0,0,-
+SWEEP,32.0,255,87,331.0,0.00,0.00,0,0,si
+SWEEP,64.0,25,86,283.0,1.48,0.52,0,0,-
+SWEEP,64.0,255,180,593.0,1.48,0.25,0,0,si
+SWEEP,128.0,25,41,134.0,0.74,0.55,0,0,-
+SWEEP,128.0,255,318,1329.0,11.12,0.84,0,0,si
+SWEEP,256.0,25,119,427.0,0.00,0.00,0,0,-
+SWEEP,256.0,255,730,2400.5,56.34,2.35,0,0,si
+SWEEP,512.0,25,176,579.0,1.48,0.26,0,0,-
+SWEEP,512.0,255,1515,4734.5,26.69,0.56,0,0,si
+SWEEP,1024.0,25,794,3425.0,2.97,0.09,0,0,-
+SWEEP,1024.0,255,2860,9337.5,28.17,0.30,0,0,si
+SWEEP,2048.0,25,1526,5273.0,6.67,0.13,0,0,-
+SWEEP,2048.0,255,6094,19708.0,140.11,0.71,0,0,si
+# El criterio elegiria 1024.0X. La ganancia de trabajo sigue fija en 512.0X
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: si)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (sin hacer)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+
+==================================================
+FASE 3. UNIFORMIDAD (unos 4 minutos)
+Compara cuanta luz da cada uno de los 4 modulos y elige el de referencia.
+1. Sensor destapado en su posicion de trabajo. Pon el luxometro en su soporte, bajo M1.
+   La ventanita del luxometro mira hacia los LED, a 30 mm de su cara, a la altura de la hoja.
+2. Primero te pedire el numero con los LED APAGADOS (luz de fondo).
+3. Luego los LED se encienden y te pedire el numero bajo M1, M2, M3 y M4, moviendo el luxometro.
+4. Si no sabes cual es cada modulo, corre antes la fase 0.
+--> Cuando este listo, pulsa Enter.
+Luz de fondo. LED apagados. Mira el luxometro bajo M1.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+Encendiendo los LED a brillo 150. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+COLS_UNIF,modulo,lux,lux_neto
+Pon el luxometro bajo el modulo M1 (1 de 4), espera 5 segundos y lee su pantalla.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2345 lux.
+UNIF,M1,2345,2345
+Pon el luxometro bajo el modulo M2 (2 de 4), espera 5 segundos y lee su pantalla.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2560 lux.
+UNIF,M2,2560,2560
+Pon el luxometro bajo el modulo M3 (3 de 4), espera 5 segundos y lee su pantalla.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2519 lux.
+UNIF,M3,2519,2519
+Pon el luxometro bajo el modulo M4 (4 de 4), espera 5 segundos y lee su pantalla.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2222 lux.
+UNIF,M4,2222,2222
+# Promedio neto 2412 lux. Modulo de referencia M1 (guardado). Sensor a brillo 150, suma PAR neta 3401.0, ambiente 0.0
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: si)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (referencia guardada M1)
+4  Curva, 12 pasos (puntos de la mezcla guardados 0 de 6)
+5  Prueba de la banda (necesita la curva)
+
+==================================================
+FASE 4. CURVA (unos 10 minutos, 12 pasos)
+Mide la curva del sensor contra el luxometro en 12 pasos. En cada paso los LED cambian de color o de brillo.
+1. Pon el luxometro bajo el modulo M1 y NO lo muevas hasta el final. El sensor tampoco.
+2. Te preguntare desde que paso empezar. Escribe 1 para hacerla completa, o el paso que quieras repetir.
+3. En cada paso espera 20 segundos. El sensor mide con los LED encendidos y apagados (10 segundos).
+4. Cuando te lo pida, lee la pantalla del luxometro, escribe el numero y pulsa Enter.
+5. Nada de manos ni sombras cer
+--> Cuando este listo, pulsa Enter.
+Desde que paso empiezas (1 a 12)?
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1 .
+Luz de fondo. LED apagados. Lee el luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 0 lux.
+COLS_DATO,ms,paso,color,R,B,brillo,brillo_real,ganancia,modulo,lux,lux_neto,estado,F1,F2,F3,F4,F5,F6,F7,F8,FZ,FY,FXL,NIR,CLR,suma_PAR_neta,desv_PAR,suma_PAR_ambiente,descartadas
+
+PASO 1 de 12. Luz ROJO a brillo 50. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 367 lux.
+DATO,658015,1,ROJO,255,0,50,50,512.0,M1,367,367,OK,15.00,20.00,19.00,12.00,4.00,368.00,107.00,9.00,14.00,47.00,119.00,8.00,165.00,725.00,1.48,0.00,0
+
+PASO 2 de 12. Luz ROJO a brillo 100. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 717 lux.
+DATO,697301,2,ROJO,255,0,100,100,512.0,M1,717,717,OK,29.00,38.50,36.00,25.00,8.00,709.00,208.00,17.00,26.00,91.00,226.00,15.00,314.00,1396.00,1.48,0.00,0
+
+PASO 3 de 12. Luz ROJO a brillo 200. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1378 lux.
+DATO,735787,3,ROJO,255,0,200,200,512.0,M1,1378,1378,OK,57.50,76.00,70.00,45.00,15.00,1395.50,416.00,34.00,52.00,174.00,438.00,30.00,617.00,2739.50,2.22,0.00,0
+
+PASO 4 de 12. Luz AZUL a brillo 50. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 750 lux.
+DATO,783963,4,AZUL,0,255,50,50,512.0,M1,750,750,OK,16.00,47.00,370.00,76.00,10.00,12.00,10.00,5.00,238.00,57.00,16.00,1.00,176.00,852.00,0.00,0.00,0
+
+PASO 5 de 12. Luz AZUL a brillo 100. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1500 lux.
+DATO,823189,5,AZUL,0,255,100,100,512.0,M1,1500,1500,OK,31.00,94.00,734.00,150.50,19.00,24.00,20.00,9.00,472.00,114.00,32.00,1.00,349.00,1690.00,1.48,0.00,0
+
+PASO 6 de 12. Luz AZUL a brillo 200. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2875 lux.
+DATO,878695,6,AZUL,0,255,200,200,512.0,M1,2875,2875,OK,61.00,186.00,1454.00,302.00,38.00,48.00,40.00,18.00,931.00,227.00,62.00,1.00,691.00,3348.00,1.48,0.00,0
+
+PASO 7 de 12. Luz MEZCLA a brillo 25. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 390 lux.
+DATO,923491,7,MEZCLA,255,145,25,25,512.0,M1,390,390,OK,12.00,23.00,113.00,27.00,5.00,187.00,56.00,6.00,73.00,39.00,63.00,4.00,132.00,598.00,1.48,0.00,0
+
+PASO 8 de 12. Luz MEZCLA a brillo 50. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 779 lux.
+DATO,985241,8,MEZCLA,255,145,50,50,512.0,M1,779,779,OK,39.00,64.00,225.00,473.00,108.00,560.00,170.00,19.00,164.00,347.00,279.00,15.00,578.00,2429.00,1.48,0.00,0
+
+PASO 9 de 12. Luz MEZCLA a brillo 100. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 1564 lux.
+DATO,1038396,9,MEZCLA,255,145,100,100,512.0,M1,1564,1564,OK,46.00,92.00,492.00,212.00,40.00,650.00,202.00,21.00,313.00,203.00,233.00,14.00,531.00,2484.00,1.48,86.00,0
+
+PASO 10 de 12. Luz MEZCLA a brillo 150. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2256 lux.
+DATO,1081811,10,MEZCLA,255,145,150,150,512.0,M1,2256,2256,OK,63.00,127.00,620.00,182.00,35.00,947.00,298.00,30.00,411.00,223.00,315.00,18.50,677.00,3220.50,2.22,276.00,0
+
+PASO 11 de 12. Luz MEZCLA a brillo 200. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 2846 lux.
+DATO,1133626,11,MEZCLA,255,145,200,200,512.0,M1,2846,2846,OK,88.00,171.00,621.00,573.00,133.00,1331.50,423.50,43.00,470.00,508.00,516.00,29.00,1030.00,4833.00,17.05,0.00,0
+
+PASO 12 de 12. Luz MEZCLA a brillo 255. Espera 20 segundos sin mover nada.
+El sensor esta midiendo con los LED encendidos y apagados, unos 10 segundos.
+Ahora lee la pantalla del luxometro.
+--> Escribe solo el numero y pulsa Enter.
+Recibido 3426 lux.
+DATO,1184541,12,MEZCLA,255,145,255,255,512.0,M1,3426,3426,OK,98.50,199.50,875.50,275.50,55.00,1536.00,496.00,48.00,603.00,348.00,500.50,32.00,1043.50,4984.50,34.84,1.00,0
+Curva terminada. Puntos de la mezcla guardados 6 de 6.
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: si)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (referencia guardada M1)
+4  Curva, 12 pasos (puntos de la mezcla guardados 6 de 6)
+5  Prueba de la banda (necesita la curva)
+AJUSTE,puntos,6,lux_por_cuenta,0.68046,intercepto_lux,-226.8,R2,0.90389,RMSE_lux,334.8,factor_lux_umol,30.9
+
+==================================================
+FASE 5. PRUEBA DE LA BANDA (unos 11 minutos)
+El lazo regula solo. Banda de +-10 % y pasos de 5 de brillo, una vez por segundo.
+1. Sensor en su posicion de trabajo. El luxometro ya no hace falta.
+2. Primero tres cambios de 60 a 100 umol. No toques nada.
+3. Despues el programa te pedira hacer sombra sobre el sensor y luego alumbrarlo con la linterna del celular.
+4. Para detener la prueba en cualquier momento, pulsa Enter.
+--> Cuando este listo, pulsa Enter.
+COLS_LAZO,t_s,tramo,referencia,ppfd,error,en_banda,brillo_antes,brillo_despues,saturado
+LAZO,0.0,INICIO_60,60,42.8,17.2,0,100,105,0
+LAZO,1.0,INICIO_60,60,53.6,6.4,0,105,110,0
+LAZO,2.0,INICIO_60,60,81.3,-21.3,0,110,105,0
+LAZO,3.0,INICIO_60,60,60.7,-0.7,1,105,105,0
+LAZO,4.0,INICIO_60,60,60.6,-0.6,1,105,105,0
+LAZO,5.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,6.0,INICIO_60,60,60.7,-0.7,1,105,105,0
+LAZO,7.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,8.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,9.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,10.0,INICIO_60,60,60.6,-0.6,1,105,105,0
+LAZO,11.0,INICIO_60,60,60.6,-0.6,1,105,105,0
+LAZO,12.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,13.0,INICIO_60,60,60.6,-0.6,1,105,105,0
+LAZO,14.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,15.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,16.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,17.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,18.0,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,19.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,20.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,21.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,22.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,23.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,24.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,25.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,26.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,27.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,28.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,29.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,30.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,31.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,32.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,33.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,34.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,35.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,36.1,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,37.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,38.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,39.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,40.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,41.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,42.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,43.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,44.1,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,45.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,46.1,INICIO_60,60,60.5,-0.5,1,105,105,0
+LAZO,47.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,48.1,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,49.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,50.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,51.1,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,52.2,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,53.2,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,54.2,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,55.2,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,56.2,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,57.2,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,58.2,INICIO_60,60,60.3,-0.3,1,105,105,0
+LAZO,59.2,INICIO_60,60,60.4,-0.4,1,105,105,0
+LAZO,60.2,R1_100,100,60.4,39.6,0,105,110,0
+LAZO,61.2,R1_100,100,46.7,53.3,0,110,115,0
+LAZO,62.2,R1_100,100,59.8,40.2,0,115,120,0
+LAZO,63.2,R1_100,100,50.8,49.2,0,120,125,0
+LAZO,64.2,R1_100,100,62.2,37.8,0,125,130,0
+LAZO,65.2,R1_100,100,61.1,38.9,0,130,135,0
+LAZO,66.2,R1_100,100,62.5,37.5,0,135,140,0
+LAZO,67.2,R1_100,100,66.5,33.5,0,140,145,0
+LAZO,68.2,R1_100,100,70.3,29.7,0,145,150,0
+LAZO,69.2,R1_100,100,69.1,30.9,0,150,155,0
+LAZO,70.2,R1_100,100,80.3,19.7,0,155,160,0
+LAZO,71.2,R1_100,100,81.5,18.5,0,160,165,0
+LAZO,72.2,R1_100,100,75.2,24.8,0,165,170,0
+LAZO,73.2,R1_100,100,70.0,30.0,0,170,175,0
+LAZO,74.2,R1_100,100,68.5,31.5,0,175,180,0
+LAZO,75.2,R1_100,100,75.8,24.2,0,180,185,0
+LAZO,76.2,R1_100,100,74.2,25.8,0,185,190,0
+LAZO,77.2,R1_100,100,74.1,25.9,0,190,195,0
+LAZO,78.2,R1_100,100,98.0,2.0,1,195,195,0
+LAZO,79.2,R1_100,100,97.8,2.2,1,195,195,0
+LAZO,80.2,R1_100,100,97.8,2.2,1,195,195,0
+LAZO,81.2,R1_100,100,97.7,2.3,1,195,195,0
+LAZO,82.2,R1_100,100,97.5,2.5,1,195,195,0
+LAZO,83.2,R1_100,100,97.4,2.6,1,195,195,0
+LAZO,84.2,R1_100,100,97.5,2.5,1,195,195,0
+LAZO,85.2,R1_100,100,97.6,2.4,1,195,195,0
+LAZO,86.2,R1_100,100,97.5,2.5,1,195,195,0
+LAZO,87.2,R1_100,100,97.4,2.6,1,195,195,0
+LAZO,88.2,R1_100,100,97.4,2.6,1,195,195,0
+LAZO,89.2,R1_100,100,97.4,2.6,1,195,195,0
+LAZO,90.2,R1_100,100,97.4,2.6,1,195,195,0
+LAZO,91.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,92.3,R1_100,100,97.2,2.8,1,195,195,0
+LAZO,93.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,94.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,95.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,96.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,97.3,R1_100,100,97.3,2.7,1,195,195,0
+LAZO,98.3,R1_100,100,97.2,2.8,1,195,195,0
+LAZO,99.3,R1_100,100,97.1,2.9,1,195,195,0
+LAZO,100.3,R1_100,100,97.1,2.9,1,195,195,0
+LAZO,101.3,R1_100,100,96.9,3.1,1,195,195,0
+LAZO,102.3,R1_100,100,96.9,3.1,1,195,195,0
+LAZO,103.3,R1_100,100,96.8,3.2,1,195,195,0
+LAZO,104.3,R1_100,100,96.9,3.1,1,195,195,0
+LAZO,105.3,R1_100,100,96.8,3.2,1,195,195,0
+LAZO,106.3,R1_100,100,96.8,3.2,1,195,195,0
+LAZO,107.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,108.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,109.3,R1_100,100,96.8,3.2,1,195,195,0
+LAZO,110.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,111.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,112.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,113.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,114.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,115.3,R1_100,100,96.7,3.3,1,195,195,0
+LAZO,116.3,R1_100,100,96.6,3.4,1,195,195,0
+LAZO,117.3,R1_100,100,96.6,3.4,1,195,195,0
+LAZO,118.3,R1_100,100,96.5,3.5,1,195,195,0
+LAZO,119.3,R1_100,100,96.2,3.8,1,195,195,0
+LAZO,120.3,R1_100,100,96.2,3.8,1,195,195,0
+LAZO,121.3,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,122.3,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,123.3,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,124.3,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,125.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,126.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,127.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,128.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,129.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,130.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,131.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,132.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,133.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,134.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,135.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,136.4,R1_100,100,95.8,4.2,1,195,195,0
+LAZO,137.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,138.4,R1_100,100,96.0,4.0,1,195,195,0
+LAZO,139.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,140.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,141.4,R1_100,100,96.1,3.9,1,195,195,0
+LAZO,142.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,143.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,144.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,145.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,146.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,147.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,148.4,R1_100,100,95.7,4.3,1,195,195,0
+LAZO,149.4,R1_100,100,95.9,4.1,1,195,195,0
+LAZO,150.4,R1_60,60,95.9,-35.9,0,195,190,0
+LAZO,151.4,R1_60,60,93.5,-33.5,0,190,185,0
+LAZO,152.4,R1_60,60,79.4,-19.4,0,185,180,0
+LAZO,153.4,R1_60,60,78.0,-18.0,0,180,175,0
+LAZO,154.4,R1_60,60,89.8,-29.8,0,175,170,0
+LAZO,155.4,R1_60,60,68.6,-8.6,0,170,165,0
+LAZO,156.4,R1_60,60,75.9,-15.9,0,165,160,0
+LAZO,157.4,R1_60,60,67.8,-7.8,0,160,155,0
+LAZO,158.4,R1_60,60,77.2,-17.2,0,155,150,0
+LAZO,159.4,R1_60,60,68.5,-8.5,0,150,145,0
+LAZO,160.4,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,161.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,162.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,163.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,164.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,165.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,166.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,167.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,168.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,169.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,170.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,171.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,172.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,173.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,174.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,175.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,176.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,177.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,178.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,179.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,180.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,181.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,182.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,183.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,184.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,185.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,186.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,187.5,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,188.5,R1_60,60,65.2,-5.2,1,145,145,0
+LAZO,189.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,190.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,191.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,192.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,193.5,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,194.6,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,195.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,196.6,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,197.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,198.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,199.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,200.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,201.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,202.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,203.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,204.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,205.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,206.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,207.6,R1_60,60,65.3,-5.3,1,145,145,0
+LAZO,208.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,209.6,R1_60,60,65.4,-5.4,1,145,145,0
+LAZO,210.6,R2_100,100,65.4,34.6,0,145,150,0
+LAZO,211.6,R2_100,100,71.3,28.7,0,150,155,0
+LAZO,212.6,R2_100,100,69.0,31.0,0,155,160,0
+LAZO,213.6,R2_100,100,85.0,15.0,0,160,165,0
+LAZO,214.6,R2_100,100,75.2,24.8,0,165,170,0
+LAZO,215.6,R2_100,100,78.0,22.0,0,170,175,0
+LAZO,216.6,R2_100,100,86.1,13.9,0,175,180,0
+LAZO,217.6,R2_100,100,88.1,11.9,0,180,185,0
+LAZO,218.6,R2_100,100,82.6,17.4,0,185,190,0
+LAZO,219.6,R2_100,100,81.2,18.8,0,190,195,0
+LAZO,220.6,R2_100,100,83.2,16.8,0,195,200,0
+LAZO,221.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,222.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,223.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,224.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,225.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,226.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,227.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,228.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,229.6,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,230.6,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,231.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,232.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,233.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,234.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,235.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,236.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,237.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,238.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,239.7,R2_100,100,101.0,-1.0,1,200,200,0
+LAZO,240.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,241.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,242.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,243.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,244.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,245.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,246.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,247.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,248.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,249.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,250.7,R2_100,100,100.8,-0.8,1,200,200,0
+LAZO,251.7,R2_100,100,100.9,-0.9,1,200,200,0
+LAZO,252.7,R2_100,100,100.8,-0.8,1,200,200,0
+LAZO,253.7,R2_100,100,100.8,-0.8,1,200,200,0
+LAZO,254.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,255.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,256.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,257.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,258.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,259.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,260.7,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,261.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,262.7,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,263.7,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,264.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,265.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,266.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,267.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,268.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,269.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,270.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,271.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,272.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,273.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,274.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,275.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,276.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,277.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,278.8,R2_100,100,100.7,-0.7,1,200,200,0
+LAZO,279.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,280.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,281.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,282.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,283.8,R2_100,100,100.4,-0.4,1,200,200,0
+LAZO,284.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,285.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,286.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,287.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,288.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,289.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,290.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,291.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,292.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,293.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,294.8,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,295.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,296.8,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,297.9,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,298.9,R2_100,100,100.5,-0.5,1,200,200,0
+LAZO,299.9,R2_100,100,100.6,-0.6,1,200,200,0
+LAZO,300.9,R2_60,60,100.5,-40.5,0,200,195,0
+LAZO,301.9,R2_60,60,94.9,-34.9,0,195,190,0
+LAZO,302.9,R2_60,60,96.1,-36.1,0,190,185,0
+LAZO,303.9,R2_60,60,96.4,-36.4,0,185,180,0
+LAZO,304.9,R2_60,60,81.7,-21.7,0,180,175,0
+LAZO,305.9,R2_60,60,78.0,-18.0,0,175,170,0
+LAZO,306.9,R2_60,60,71.9,-11.9,0,170,165,0
+LAZO,307.9,R2_60,60,81.3,-21.3,0,165,160,0
+LAZO,308.9,R2_60,60,75.1,-15.1,0,160,155,0
+LAZO,309.9,R2_60,60,82.7,-22.7,0,155,150,0
+LAZO,310.9,R2_60,60,83.0,-23.0,0,150,145,0
+LAZO,311.9,R2_60,60,81.6,-21.6,0,145,140,0
+LAZO,312.9,R2_60,60,71.4,-11.4,0,140,135,0
+LAZO,313.9,R2_60,60,68.4,-8.4,0,135,130,0
+LAZO,314.9,R2_60,60,70.0,-10.0,0,130,125,0
+LAZO,315.9,R2_60,60,66.0,-6.0,0,125,120,0
+LAZO,316.9,R2_60,60,51.0,9.0,0,120,125,0
+LAZO,317.9,R2_60,60,82.5,-22.5,0,125,120,0
+LAZO,318.9,R2_60,60,50.2,9.8,0,120,125,0
+LAZO,319.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,320.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,321.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,322.9,R2_60,60,60.3,-0.3,1,125,125,0
+LAZO,323.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,324.9,R2_60,60,60.3,-0.3,1,125,125,0
+LAZO,325.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,326.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,327.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,328.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,329.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,330.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,331.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,332.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,333.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,334.9,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,335.9,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,337.0,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,338.0,R2_60,60,60.4,-0.4,1,125,125,0
+LAZO,339.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,340.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,341.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,342.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,343.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,344.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,345.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,346.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,347.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,348.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,349.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,350.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,351.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,352.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,353.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,354.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,355.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,356.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,357.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,358.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,359.0,R2_60,60,60.5,-0.5,1,125,125,0
+LAZO,360.0,R2_60,60,60.6,-0.6,1,125,125,0
+LAZO,361.0,R3_100,100,60.6,39.4,0,125,130,0
+LAZO,362.0,R3_100,100,60.0,40.0,0,130,135,0
+LAZO,363.0,R3_100,100,62.1,37.9,0,135,140,0
+LAZO,364.0,R3_100,100,66.8,33.2,0,140,145,0
+LAZO,365.0,R3_100,100,70.8,29.2,0,145,150,0
+LAZO,366.0,R3_100,100,73.9,26.1,0,150,155,0
+LAZO,367.0,R3_100,100,90.0,10.0,1,155,155,0
+LAZO,368.0,R3_100,100,90.1,9.9,1,155,155,0
+LAZO,369.0,R3_100,100,90.0,10.0,1,155,155,0
+LAZO,370.0,R3_100,100,90.0,10.0,1,155,155,0
+LAZO,371.0,R3_100,100,90.0,10.0,0,155,160,0
+LAZO,372.1,R3_100,100,76.0,24.0,0,160,165,0
+LAZO,373.1,R3_100,100,78.9,21.1,0,165,170,0
+LAZO,374.1,R3_100,100,79.8,20.2,0,170,175,0
+LAZO,375.1,R3_100,100,78.7,21.3,0,175,180,0
+LAZO,376.1,R3_100,100,89.1,10.9,0,180,185,0
+LAZO,377.1,R3_100,100,87.7,12.3,0,185,190,0
+LAZO,378.1,R3_100,100,89.7,10.3,0,190,195,0
+LAZO,379.1,R3_100,100,93.0,7.0,1,195,195,0
+LAZO,380.1,R3_100,100,93.0,7.0,1,195,195,0
+LAZO,381.1,R3_100,100,93.0,7.0,1,195,195,0
+LAZO,382.1,R3_100,100,93.0,7.0,1,195,195,0
+LAZO,383.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,384.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,385.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,386.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,387.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,388.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,389.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,390.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,391.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,392.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,393.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,394.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,395.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,396.1,R3_100,100,92.9,7.1,1,195,195,0
+LAZO,397.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,398.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,399.1,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,400.1,R3_100,100,92.8,7.2,1,195,195,0
+LAZO,401.1,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,402.1,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,403.1,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,404.1,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,405.1,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,406.1,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,407.1,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,408.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,409.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,410.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,411.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,412.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,413.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,414.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,415.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,416.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,417.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,418.2,R3_100,100,92.7,7.3,1,195,195,0
+LAZO,419.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,420.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,421.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,422.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,423.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,424.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,425.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,426.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,427.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,428.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,429.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,430.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,431.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,432.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,433.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,434.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,435.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,436.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,437.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,438.2,R3_100,100,92.6,7.4,1,195,195,0
+LAZO,439.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,440.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,441.2,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,442.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,443.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,444.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,445.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,446.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,447.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,448.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,449.3,R3_100,100,92.5,7.5,1,195,195,0
+LAZO,450.3,R3_100,100,92.5,7.5,1,195,195,0
+# AHORA haz sombra parcial sobre el sensor con la mano o una hoja, sin tocarlo, y mantenla 30 segundos.
+LAZO,451.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,452.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,453.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,454.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,455.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,456.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,457.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,458.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,459.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,460.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,461.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,462.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,463.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,464.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,465.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,466.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,467.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,468.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,469.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,470.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,471.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,472.3,SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,473.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,474.3,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,475.4,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,476.4,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,477.4,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,478.4,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,479.4,SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,480.4,SOMBRA,100,92.4,7.6,1,195,195,0
+# QUITA la sombra.
+LAZO,481.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,482.4,SIN_SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,483.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,484.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,485.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,486.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,487.4,SIN_SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,488.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,489.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,490.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,491.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,492.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,493.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,494.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,495.4,SIN_SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,496.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,497.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,498.4,SIN_SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,499.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,500.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,501.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,502.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,503.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,504.4,SIN_SOMBRA,100,92.3,7.7,1,195,195,0
+LAZO,505.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,506.4,SIN_SOMBRA,100,92.5,7.5,1,195,195,0
+LAZO,507.4,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,508.5,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,509.5,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+LAZO,510.5,SIN_SOMBRA,100,92.4,7.6,1,195,195,0
+# AHORA alumbra el sensor con la linterna del celular desde unos 30 cm y mantenla 30 segundos.
+LAZO,511.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,512.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,513.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,514.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,515.5,LINTERNA,100,92.5,7.5,1,195,195,0
+LAZO,516.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,517.5,LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,518.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,519.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,520.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,521.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,522.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,523.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,524.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,525.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,526.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,527.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,528.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,529.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,530.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,531.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,532.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,533.5,LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,534.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,535.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,536.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,537.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,538.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,539.5,LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,540.5,LINTERNA,100,92.3,7.7,1,195,195,0
+# QUITA la linterna.
+LAZO,541.5,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,542.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,543.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,544.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,545.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,546.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,547.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,548.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,549.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,550.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,551.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,552.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,553.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,554.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,555.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,556.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,557.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,558.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,559.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,560.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,561.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,562.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,563.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,564.6,SIN_LINTERNA,100,92.2,7.8,1,195,195,0
+LAZO,565.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,566.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,567.6,SIN_LINTERNA,100,92.4,7.6,1,195,195,0
+LAZO,568.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,569.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+LAZO,570.6,SIN_LINTERNA,100,92.3,7.7,1,195,195,0
+Prueba de la banda terminada.
+
+==================================================
+MENU. Escribe el numero de la fase y pulsa Enter.
+0  Identificar modulos (M1 rojo, M2 verde, M3 azul, M4 blanco)
+1  Linea base, sensor tapado (guardada: si)
+2  Barrido de ganancias, solo registro (ganancia de trabajo fija 512X)
+3  Uniformidad, luxometro bajo cada modulo (referencia guardada M1)
+4  Curva, 12 pasos (puntos de la mezcla guardados 6 de 6)
+5  Prueba de la banda (necesita la curva)
