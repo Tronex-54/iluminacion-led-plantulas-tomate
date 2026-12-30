@@ -199,7 +199,7 @@
 		(layer "F.Cu")
 		(uuid "1c74efce-bea1-4f78-95dd-711c2933b03d")
 		(at 26 10)
-		(descr "Dos regletas hembra 1x15 paso 2,54 mm, filas a 25,4 mm (medido por Juan). Placa 52,03 x 28,41 mm")
+		(descr "Dos regletas hembra 1x15 paso 2,54 mm, filas a 25,4 mm (medido en el prototipo). Placa 52,03 x 28,41 mm")
 		(property "Reference" "U1"
 			(at 12.7 17.78 0)
 			(layer "F.Fab")

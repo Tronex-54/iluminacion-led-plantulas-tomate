@@ -2,7 +2,7 @@
 	(version 20241229)
 	(generator "generar_py")
 	(layer "F.Cu")
-	(descr "Dos regletas hembra 1x15 paso 2,54 mm, filas a 25,4 mm (medido por Juan). Placa 52,03 x 28,41 mm")
+	(descr "Dos regletas hembra 1x15 paso 2,54 mm, filas a 25,4 mm (medido en el prototipo). Placa 52,03 x 28,41 mm")
 	(attr through_hole)
 	(property "Reference" "U1" (at 12.7 17.78 0) (layer "F.Fab") (effects (font (size 1.5 1.5) (thickness 0.2))))
 	(property "Value" "ESP32_DevKit_30" (at 12.7 46 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
